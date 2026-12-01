@@ -33,7 +33,7 @@
           ? window.BloomAttribution.attributionPayload(form)
           : {};
 
-      const payload = Object.assign(
+      const fields = Object.assign(
         {
           name: ((form.querySelector('[name="name"]') || {}).value || "").trim(),
           email: ((form.querySelector('[name="email"]') || {}).value || "").trim(),
@@ -51,21 +51,17 @@
       }
 
       try {
-        const response = await fetch("/api/loom-teardown", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-        });
-        const data = await response.json().catch(function () {
-          return {};
-        });
-        if (!response.ok || !data.ok) {
-          throw new Error(data.error || "Could not send the request. Try again.");
+        if (!window.BloomFormsubmit) {
+          throw new Error("Could not send the request. Try again.");
+        }
+        if (!window.BloomFormsubmit.honeyFilled(fields.company)) {
+          const payload = window.BloomFormsubmit.buildLoomPayload(fields);
+          await window.BloomFormsubmit.send(payload);
         }
         track("loom_request", {
-          landing_page: payload.landing_page || "",
-          utm_source: payload.utm_source || "",
-          heard_about: payload.heard_about || "",
+          landing_page: fields.landing_page || "",
+          utm_source: fields.utm_source || "",
+          heard_about: fields.heard_about || "",
         });
         form.reset();
         if (window.BloomAttribution) {

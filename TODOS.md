@@ -2,7 +2,13 @@
 
 ## Owner actions required
 
-1. **Set Vercel env var** `NOTIFY_EMAIL=caleb@runbloom.ai` on the `bloom-landing` project (used by `/api/snapshot` and `/api/loom-teardown`). Confirm Formsubmit accepts that address if this is the first send.
+1. **Formsubmit activation:** lead forms post from the browser to
+   `https://formsubmit.co/ajax/caleb@runbloom.ai` (`formsubmit.js`). Confirm
+   Formsubmit is activated for each site origin that should deliver mail
+   (production `runbloom.ai` and any preview hosts you test). Legacy
+   `api/snapshot.js`, `api/loom-teardown.js`, and `api/book-call.js` remain in
+   the repo but are unused by the forms. `NOTIFY_EMAIL` is only relevant if
+   those server proxies are used again.
 2. ~~Confirm public pricing~~ Done: Starter $2,485 / Growth $4,950 / Scale $9,885.
 3. Confirm case study: replace `TODO_CASE_STUDY` / `TODO_CASE_METRIC`.
 4. Confirm chart data or keep “Example” labels (`TODO_CHART_DATA` if replacing sample-shaped charts).
@@ -13,7 +19,7 @@
 
 `vercel.json` uses `permanent: true` (Vercel responds 308), the same pattern as `/get-started.html` → `/snapshot/`.
 
-Each directory index redirects its slashless path and its `/index.html` path to the trailing-slash canonical. That includes the noindex `/resources/` drafts. `/api/snapshot` and `/api/loom-teardown` are left alone: a global `trailingSlash: true` would 308 every extensionless path, including those form posts, before the function runs.
+Each directory index redirects its slashless path and its `/index.html` path to the trailing-slash canonical. That includes the noindex `/resources/` drafts. Extensionless `/api/*` paths are left alone in case the legacy proxies are called: a global `trailingSlash: true` would 308 those posts before the function runs. Live forms no longer post to `/api/*`.
 
 `npm run generate:sitemap` checks that every `index.html` directory still has those two permanent redirects.
 

@@ -6,7 +6,7 @@ work, and link fixes do not require re-deriving context every session.
 ## What this is
 
 Marketing site for **Bloom** (Bloom AI LLC) at **runbloom.ai**. Static HTML,
-no build step, plus Vercel functions for lead forms.
+no build step. Lead forms post from the browser to Formsubmit.
 
 - `index.html` — public homepage (free snapshot hero + offer)
 - `snapshot/index.html` — focused free snapshot landing (`/snapshot/`)
@@ -17,9 +17,13 @@ no build step, plus Vercel functions for lead forms.
 - `knowledge/index.html` — Knowledge hub (`/knowledge/`)
 - `knowledge/b2b-content-library/` — first published article; `/blog/b2b-content-library` 301s here
 - `llms.txt` — plain-text summary for language models (points at `/ai-info/`)
-- `api/snapshot.js` — emails free snapshot requests via Formsubmit using
-  server env `NOTIFY_EMAIL` (set to `caleb@runbloom.ai` in Vercel)
-- `api/loom-teardown.js` — Loom teardown requests, same `NOTIFY_EMAIL`
+- `formsubmit.js` — shared Formsubmit recipient + AJAX helpers for free snapshot,
+  Loom teardown, and book-a-call qualifier (`snapshot-form.js`, `loom-form.js`,
+  `book-call.js`). Browser POSTs JSON to `https://formsubmit.co/ajax/caleb@runbloom.ai`.
+  Formsubmit must be activated once per site origin (production and each preview host).
+- `api/snapshot.js`, `api/loom-teardown.js`, `api/book-call.js` — legacy server
+  proxies (unused by current forms; kept for rollback). Older notes referred to
+  `NOTIFY_EMAIL` for those functions only.
 - `resources/*` — scaffolded articles, **noindex**, not in sitemap until filled
 - `preview/index.html` — mirror of homepage; `/preview/` 301s to `/`
 - `robots.txt` / `sitemap.xml` — discoverability; font lab and resources disallowed/noindex. Rebuild the sitemap with `npm run generate:sitemap` after a public page changes.
@@ -37,7 +41,9 @@ no build step, plus Vercel functions for lead forms.
 - Vercel project `bloom-landing`, repo `calebsattler12/bloom-landingpage`
 - Push to `main` auto-deploys when Git is connected
 - Domain `runbloom.ai`
-- Required env: `NOTIFY_EMAIL=caleb@runbloom.ai`
+- Lead email delivery: browser → Formsubmit (`formsubmit.js` recipient constant).
+  No Vercel env required for the live forms. Confirm Formsubmit activation for
+  each new origin that should receive leads.
 - **Agent habit:** after finishing site edits, commit and push `main` without
   asking (see `.cursor/rules/auto-deploy-main.mdc`), unless the user says hold.
 
