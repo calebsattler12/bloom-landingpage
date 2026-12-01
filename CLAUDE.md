@@ -24,6 +24,7 @@ no build step, plus Vercel functions for lead forms.
 - `preview/index.html` — mirror of homepage; `/preview/` 301s to `/`
 - `robots.txt` / `sitemap.xml` — discoverability; font lab and resources disallowed/noindex. Rebuild the sitemap with `npm run generate:sitemap` after a public page changes.
 - `site.css` / `site.js` / `brand.css` — shared layout and brand
+- `gtag-init.js` — shared GA4 init; configs `G-8LDLQYMNED` and `G-DXC609MWB7` (page views and gtag events go to both). Pages also load GTM `GTM-MHTDNN3G`.
 - `logos/clients/` — client marks + `manifest.js` for the logo row
 - Nav/footer lockup: CSS wordmark `bloom` plus the always-on light (`brand.css`)
 - `favicon.svg` — Bloom Blue glow mark
