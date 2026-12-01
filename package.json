@@ -1,7 +1,9 @@
 {
   "private": true,
   "name": "bloom-landingpage",
+  "type": "module",
   "scripts": {
-    "generate:sitemap": "node scripts/generate-sitemap.mjs"
+    "generate:sitemap": "node scripts/generate-sitemap.mjs",
+    "test:send-lead": "node scripts/test-send-lead.mjs"
   }
 }

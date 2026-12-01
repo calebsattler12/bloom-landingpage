@@ -2,7 +2,15 @@
 
 ## Owner actions required
 
-1. **Set Vercel env var** `NOTIFY_EMAIL=caleb@runbloom.ai` on the `bloom-landing` project (used by `/api/snapshot` and `/api/loom-teardown`). Confirm Formsubmit accepts that address if this is the first send.
+1. **Lead form email (Resend)** on the `bloom-landing` Vercel project:
+   - Set `RESEND_API_KEY` (required).
+   - Keep `NOTIFY_EMAIL=caleb@runbloom.ai` (required recipient).
+   - Optional: `LEADS_FROM_EMAIL` (defaults to `Bloom Forms <forms@runbloom.ai>`).
+   - In Resend, verify domain `runbloom.ai`. Add the DNS records Resend provides
+     (send subdomain and `resend._domainkey`) at GoDaddy. Those records live on
+     the send subdomain / DKIM host and do not change the root SPF used by
+     Google Workspace.
+   - Used by `/api/snapshot`, `/api/loom-teardown`, and `/api/book-call`.
 2. ~~Confirm public pricing~~ Done: Starter $2,485 / Growth $4,950 / Scale $9,885.
 3. Confirm case study: replace `TODO_CASE_STUDY` / `TODO_CASE_METRIC`.
 4. Confirm chart data or keep “Example” labels (`TODO_CHART_DATA` if replacing sample-shaped charts).

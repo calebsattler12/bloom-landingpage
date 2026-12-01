@@ -17,9 +17,10 @@ no build step, plus Vercel functions for lead forms.
 - `knowledge/index.html` — Knowledge hub (`/knowledge/`)
 - `knowledge/b2b-content-library/` — first published article; `/blog/b2b-content-library` 301s here
 - `llms.txt` — plain-text summary for language models (points at `/ai-info/`)
-- `api/snapshot.js` — emails free snapshot requests via Formsubmit using
-  server env `NOTIFY_EMAIL` (set to `caleb@runbloom.ai` in Vercel)
-- `api/loom-teardown.js` — Loom teardown requests, same `NOTIFY_EMAIL`
+- `api/snapshot.js` - free snapshot lead form (`POST /api/snapshot`)
+- `api/loom-teardown.js` - Loom teardown lead form (`POST /api/loom-teardown`)
+- `api/book-call.js` - book-a-call qualifier (`POST /api/book-call`)
+- `api/_lib/send-lead.js` - shared Resend sender (underscore path is not a public route)
 - `resources/*` — scaffolded articles, **noindex**, not in sitemap until filled
 - `preview/index.html` — mirror of homepage; `/preview/` 301s to `/`
 - `robots.txt` / `sitemap.xml` — discoverability; font lab and resources disallowed/noindex. Rebuild the sitemap with `npm run generate:sitemap` after a public page changes.
@@ -37,7 +38,16 @@ no build step, plus Vercel functions for lead forms.
 - Vercel project `bloom-landing`, repo `calebsattler12/bloom-landingpage`
 - Push to `main` auto-deploys when Git is connected
 - Domain `runbloom.ai`
-- Required env: `NOTIFY_EMAIL=caleb@runbloom.ai`
+- Lead forms email through Resend (`POST https://api.resend.com/emails` via plain fetch)
+- Required env:
+  - `RESEND_API_KEY` (Resend API key)
+  - `NOTIFY_EMAIL=caleb@runbloom.ai` (recipient)
+- Optional env:
+  - `LEADS_FROM_EMAIL` (default `Bloom Forms <forms@runbloom.ai>`)
+- Resend domain: verify `runbloom.ai` in Resend, then add the DNS records Resend
+  shows (send subdomain + `resend._domainkey`) at GoDaddy. Those records do not
+  replace the root SPF used by Google Workspace.
+- Stubbed check: `npm run test:send-lead` (no live Resend calls)
 - **Agent habit:** after finishing site edits, commit and push `main` without
   asking (see `.cursor/rules/auto-deploy-main.mdc`), unless the user says hold.
 
