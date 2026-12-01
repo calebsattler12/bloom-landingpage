@@ -179,16 +179,12 @@
     }
 
     try {
-      var response = await fetch("/api/book-call", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      var data = await response.json().catch(function () {
-        return {};
-      });
-      if (!response.ok || !data.ok) {
-        throw new Error(data.error || "Could not send the request. Try again.");
+      if (!window.BloomFormsubmit) {
+        throw new Error("Could not send the request. Try again.");
+      }
+      if (!window.BloomFormsubmit.honeyFilled(payload.company)) {
+        var formPayload = window.BloomFormsubmit.buildBookCallPayload(payload);
+        await window.BloomFormsubmit.send(formPayload, { formName: "book-call" });
       }
 
       track("book_call_click", {
@@ -205,6 +201,7 @@
       closeModal();
       window.open(BOOK, "_blank", "noopener");
     } catch (error) {
+      console.error("book-call form error", error);
       if (errorEl) {
         errorEl.hidden = false;
         errorEl.textContent = error.message || "Could not send the request. Try again.";

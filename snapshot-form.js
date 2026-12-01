@@ -110,18 +110,15 @@
     });
   }
 
-  async function send(payload) {
-    const response = await fetch("/api/snapshot", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    });
-    const data = await response.json().catch(function () {
-      return {};
-    });
-    if (!response.ok || !data.ok) {
-      throw new Error(data.error || "Could not send the request. Try again.");
+  async function sendToFormsubmit(fields) {
+    if (!window.BloomFormsubmit) {
+      throw new Error("Could not send the request. Try again.");
     }
+    if (window.BloomFormsubmit.honeyFilled(fields.company)) {
+      return true;
+    }
+    const payload = window.BloomFormsubmit.buildSnapshotPayload(fields);
+    await window.BloomFormsubmit.send(payload, { formName: "snapshot" });
     return true;
   }
 
@@ -146,7 +143,7 @@
           ? window.BloomAttribution.attributionPayload(form)
           : {};
 
-      const payload = Object.assign(
+      const fields = Object.assign(
         {
           url: ((form.querySelector('[name="url"]') || {}).value || "").trim(),
           email: ((form.querySelector('[name="email"]') || {}).value || "").trim(),
@@ -164,17 +161,18 @@
       }
 
       try {
-        await send(payload);
-        setLinkedInUserData(payload.email);
+        await sendToFormsubmit(fields);
+        setLinkedInUserData(fields.email);
         track("snapshot_submit", {
-          landing_page: payload.landing_page || "",
-          utm_source: payload.utm_source || "",
-          heard_about: payload.heard_about || "",
+          landing_page: fields.landing_page || "",
+          utm_source: fields.utm_source || "",
+          heard_about: fields.heard_about || "",
         });
         form.reset();
         window.location.assign("/thanks/");
         return;
       } catch (error) {
+        console.error("snapshot form error", error);
         track("snapshot_submit_error");
         if (errorEl) {
           errorEl.hidden = false;
