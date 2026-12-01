@@ -116,9 +116,20 @@ export default async function handler(req, res) {
       body: JSON.stringify(payload),
     });
 
-    if (!response.ok) {
-      const text = await response.text();
-      console.error("Notify failed", response.status, text);
+    let result = null;
+    try {
+      result = await response.json();
+    } catch {
+      result = null;
+    }
+
+    const formSuccess =
+      response.ok && (result?.success === true || result?.success === "true");
+    if (!formSuccess) {
+      const message =
+        (result && typeof result.message === "string" && result.message) ||
+        `HTTP ${response.status}`;
+      console.error("book-call", message);
       return res.status(502).json({ ok: false, error: "Could not send the request. Try again." });
     }
 
