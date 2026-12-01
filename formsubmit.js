@@ -1,5 +1,7 @@
 (function (global) {
   var EMAIL = "caleb@runbloom.ai";
+  var FETCH_TIMEOUT_MS = 20000;
+  var USER_ERROR = "Could not send the request. Try again.";
 
   function endpoint() {
     return "https://formsubmit.co/ajax/" + encodeURIComponent(EMAIL);
@@ -156,27 +158,66 @@
     );
   }
 
-  async function send(payload) {
-    var response = await fetch(endpoint(), {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-      },
-      body: JSON.stringify(payload),
-    });
-    var data = await response.json().catch(function () {
-      return {};
-    });
-    var okSuccess = data.success === true || data.success === "true";
-    if (!response.ok || !okSuccess) {
-      throw new Error("Could not send the request. Try again.");
+  async function send(payload, options) {
+    var formName = (options && options.formName) || "form";
+    var timeoutMs = (options && options.timeoutMs) || FETCH_TIMEOUT_MS;
+    var controller = new AbortController();
+    var timedOut = false;
+    var timer = setTimeout(function () {
+      timedOut = true;
+      controller.abort();
+    }, timeoutMs);
+
+    try {
+      var response;
+      try {
+        response = await fetch(endpoint(), {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify(payload),
+          signal: controller.signal,
+        });
+      } catch (networkError) {
+        console.error("Formsubmit network error", formName, networkError);
+        if (timedOut || (networkError && networkError.name === "AbortError")) {
+          throw new Error(USER_ERROR);
+        }
+        throw new Error(USER_ERROR);
+      }
+
+      var text;
+      try {
+        text = await response.text();
+      } catch (readError) {
+        console.error("Formsubmit response read failed", formName, readError);
+        throw new Error(USER_ERROR);
+      }
+
+      var data;
+      try {
+        data = text ? JSON.parse(text) : {};
+      } catch (parseError) {
+        console.error("Formsubmit JSON parse failed", formName, parseError);
+        throw new Error(USER_ERROR);
+      }
+
+      var okSuccess = data.success === true || data.success === "true";
+      if (!response.ok || !okSuccess) {
+        console.error("Formsubmit rejected request", formName, response.status, data);
+        throw new Error(USER_ERROR);
+      }
+      return data;
+    } finally {
+      clearTimeout(timer);
     }
-    return data;
   }
 
   global.BloomFormsubmit = {
     EMAIL: EMAIL,
+    FETCH_TIMEOUT_MS: FETCH_TIMEOUT_MS,
     endpoint: endpoint,
     clean: clean,
     normalizeUrl: normalizeUrl,

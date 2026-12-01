@@ -56,7 +56,7 @@
         }
         if (!window.BloomFormsubmit.honeyFilled(fields.company)) {
           const payload = window.BloomFormsubmit.buildLoomPayload(fields);
-          await window.BloomFormsubmit.send(payload);
+          await window.BloomFormsubmit.send(payload, { formName: "loom" });
         }
         track("loom_request", {
           landing_page: fields.landing_page || "",
@@ -74,6 +74,7 @@
         }
         form.hidden = true;
       } catch (error) {
+        console.error("loom form error", error);
         if (errorEl) {
           errorEl.hidden = false;
           errorEl.textContent = error.message || "Could not send the request. Try again.";

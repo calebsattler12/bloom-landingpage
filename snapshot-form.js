@@ -118,7 +118,7 @@
       return true;
     }
     const payload = window.BloomFormsubmit.buildSnapshotPayload(fields);
-    await window.BloomFormsubmit.send(payload);
+    await window.BloomFormsubmit.send(payload, { formName: "snapshot" });
     return true;
   }
 
@@ -172,6 +172,7 @@
         window.location.assign("/thanks/");
         return;
       } catch (error) {
+        console.error("snapshot form error", error);
         track("snapshot_submit_error");
         if (errorEl) {
           errorEl.hidden = false;
