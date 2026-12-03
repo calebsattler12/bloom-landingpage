@@ -1,3 +1,5 @@
+import { sendLeadEmail } from "./_lib/send-lead.js";
+
 function parseBody(req) {
   if (req.body && typeof req.body === "object") return req.body;
   if (typeof req.body === "string") {
@@ -8,10 +10,6 @@ function parseBody(req) {
     }
   }
   return {};
-}
-
-function isEmail(value) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 }
 
 function normalizeUrl(value) {
@@ -26,18 +24,18 @@ function clean(value, max) {
   return String(value || "").trim().slice(0, max || 300);
 }
 
-function attributionLines(body) {
+function attributionFields(body) {
   return [
-    `utm_source: ${clean(body.utm_source, 120) || "(none)"}`,
-    `utm_medium: ${clean(body.utm_medium, 120) || "(none)"}`,
-    `utm_campaign: ${clean(body.utm_campaign, 120) || "(none)"}`,
-    `utm_term: ${clean(body.utm_term, 120) || "(none)"}`,
-    `utm_content: ${clean(body.utm_content, 120) || "(none)"}`,
-    `gclid: ${clean(body.gclid, 200) || "(none)"}`,
-    `referrer: ${clean(body.referrer, 500) || "(none)"}`,
-    `landing_page: ${clean(body.landing_page, 300) || "(none)"}`,
-    `heard_about: ${clean(body.heard_about, 300) || "(none)"}`,
-  ].join("\n");
+    { label: "utm_source", value: clean(body.utm_source, 120) || "(none)" },
+    { label: "utm_medium", value: clean(body.utm_medium, 120) || "(none)" },
+    { label: "utm_campaign", value: clean(body.utm_campaign, 120) || "(none)" },
+    { label: "utm_term", value: clean(body.utm_term, 120) || "(none)" },
+    { label: "utm_content", value: clean(body.utm_content, 120) || "(none)" },
+    { label: "gclid", value: clean(body.gclid, 200) || "(none)" },
+    { label: "referrer", value: clean(body.referrer, 500) || "(none)" },
+    { label: "landing_page", value: clean(body.landing_page, 300) || "(none)" },
+    { label: "heard_about", value: clean(body.heard_about, 300) || "(none)" },
+  ];
 }
 
 export default async function handler(req, res) {
@@ -52,12 +50,6 @@ export default async function handler(req, res) {
     return res.status(405).json({ ok: false, error: "Method not allowed" });
   }
 
-  const notifyEmail = String(process.env.NOTIFY_EMAIL || "").trim();
-  if (!notifyEmail || !isEmail(notifyEmail)) {
-    console.error("NOTIFY_EMAIL is not configured");
-    return res.status(500).json({ ok: false, error: "Could not send the request. Try again." });
-  }
-
   const body = parseBody(req);
   if (body.company) {
     return res.status(200).json({ ok: true });
@@ -67,6 +59,7 @@ export default async function handler(req, res) {
   const role = clean(body.role, 120);
   const helpWith = clean(body.help_with || body.helpWith, 500);
   const heardAbout = clean(body.heard_about, 300);
+  const replyTo = String(body.email || "").trim().toLowerCase();
 
   if (!website || !role || !helpWith) {
     return res.status(400).json({
@@ -76,50 +69,21 @@ export default async function handler(req, res) {
   }
 
   try {
-    const message = [
-      "New book-a-call qualifier",
-      `Website: ${website}`,
-      `Role: ${role}`,
-      `Help with: ${helpWith}`,
-      `Heard about: ${heardAbout || "(not provided)"}`,
-      "",
-      "Attribution",
-      attributionLines(body),
-    ].join("\n");
-
-    const payload = {
-      _subject: "New book-a-call qualifier",
-      _template: "box",
-      _captcha: "false",
-      website,
-      role,
-      help_with: helpWith,
-      heard_about: heardAbout || "(not provided)",
-      utm_source: clean(body.utm_source, 120) || "(none)",
-      utm_medium: clean(body.utm_medium, 120) || "(none)",
-      utm_campaign: clean(body.utm_campaign, 120) || "(none)",
-      utm_term: clean(body.utm_term, 120) || "(none)",
-      utm_content: clean(body.utm_content, 120) || "(none)",
-      gclid: clean(body.gclid, 200) || "(none)",
-      referrer: clean(body.referrer, 500) || "(none)",
-      landing_page: clean(body.landing_page, 300) || "(none)",
-      source: "runbloom.ai book a call",
-      message,
-    };
-
-    const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(notifyEmail)}`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-      },
-      body: JSON.stringify(payload),
+    const result = await sendLeadEmail({
+      subject: "New book-a-call qualifier",
+      replyTo,
+      fields: [
+        { label: "Website", value: website },
+        { label: "Role", value: role },
+        { label: "Help with", value: helpWith },
+        { label: "Heard about", value: heardAbout || "(not provided)" },
+        ...attributionFields(body),
+        { label: "source", value: "runbloom.ai book a call" },
+      ],
     });
 
-    if (!response.ok) {
-      const text = await response.text();
-      console.error("Notify failed", response.status, text);
-      return res.status(502).json({ ok: false, error: "Could not send the request. Try again." });
+    if (!result.ok) {
+      return res.status(result.status).json({ ok: false, error: result.error });
     }
 
     return res.status(200).json({ ok: true });

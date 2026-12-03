@@ -25,6 +25,23 @@ and `brand-voice.md` for locked framing and craft rules.
 - `/Users/caleb.sattler/bloom-landingpage/pitch-deck.html`
 - `/Users/caleb.sattler/bloom-landingpage/90-day-timeline.html`
 
+## Lead forms
+
+`/api/snapshot`, `/api/loom-teardown`, and `/api/book-call` send notify email
+through Resend (shared helper `api/_lib/send-lead.js`).
+
+Vercel env:
+
+- `RESEND_API_KEY` (required)
+- `NOTIFY_EMAIL` (required; production uses `caleb@runbloom.ai`)
+- `LEADS_FROM_EMAIL` (optional; default `Bloom Forms <forms@runbloom.ai>`)
+
+Verify `runbloom.ai` in Resend and add Resend's DNS records (send subdomain and
+`resend._domainkey`) at GoDaddy. Those do not replace the root SPF used by
+Google Workspace.
+
+Stubbed check (no live API calls): `npm run test:send-lead`
+
 ## Deploy
 
 Push to `main` on `calebsattler12/bloom-landingpage`. Vercel project
