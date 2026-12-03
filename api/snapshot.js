@@ -59,7 +59,7 @@ export default async function handler(req, res) {
   }
 
   const body = parseBody(req);
-  if (body.company) {
+  if (body.bloom_hp_field) {
     return res.status(200).json({ ok: true });
   }
 

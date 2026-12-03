@@ -110,6 +110,14 @@
     });
   }
 
+  function normalizeUrl(value) {
+    const trimmed = String(value || "").trim();
+    if (!trimmed) return "";
+    if (/^(javascript|data|vbscript):/i.test(trimmed)) return "";
+    if (/^https?:\/\//i.test(trimmed)) return trimmed;
+    return "https://" + trimmed;
+  }
+
   async function send(payload) {
     const response = await fetch("/api/snapshot", {
       method: "POST",
@@ -146,12 +154,17 @@
           ? window.BloomAttribution.attributionPayload(form)
           : {};
 
+      const urlField = form.querySelector('[name="url"]');
+      const rawUrl = ((urlField || {}).value || "").trim();
+      const normalizedUrl = normalizeUrl(rawUrl);
+      if (urlField && normalizedUrl) urlField.value = normalizedUrl;
+
       const payload = Object.assign(
         {
-          url: ((form.querySelector('[name="url"]') || {}).value || "").trim(),
+          url: normalizedUrl,
           email: ((form.querySelector('[name="email"]') || {}).value || "").trim(),
           competitors: ((form.querySelector('[name="competitors"]') || {}).value || "").trim(),
-          company: ((form.querySelector('[name="company"]') || {}).value || "").trim(),
+          bloom_hp_field: ((form.querySelector('[name="bloom_hp_field"]') || {}).value || "").trim(),
         },
         attr
       );
