@@ -2086,6 +2086,36 @@ body.modal-open { overflow: hidden; }
   font-weight: 500;
 }
 .article-body tr:last-child td { border-bottom: 0; }
+.interview-placeholder {
+  display: inline;
+  padding: 0.12em 0.35em;
+  border-radius: 4px;
+  background: #FFF3BF;
+  color: #5C4800;
+  border: 1px solid #E6D07A;
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 0.92em;
+  font-weight: 500;
+}
+.article-disclosure {
+  margin: 0 0 20px;
+  padding: 14px 16px;
+  border-left: 3px solid var(--accent);
+  background: var(--soft);
+  font-size: 15px;
+  color: var(--ink);
+}
+.article-open-confirmations {
+  margin: 36px 0 12px;
+  padding: 18px 16px;
+  border: 1px dashed #E6D07A;
+  border-radius: 12px;
+  background: #FFFBEA;
+}
+.article-open-confirmations h2 {
+  margin-top: 0;
+  font-size: 18px;
+}
 .article-cta {
   margin: 40px 0 28px;
   padding: 28px 24px;
