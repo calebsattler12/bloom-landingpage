@@ -1,4 +1,4 @@
-/* Bloom shared marketing layout — pairs with brand.css */
+/* Bloom shared marketing layout. Pairs with brand.css. */
 :root {
   --radius: 8px;
   --max: 1120px;
@@ -2086,6 +2086,14 @@ body.modal-open { overflow: hidden; }
   font-weight: 500;
 }
 .article-body tr:last-child td { border-bottom: 0; }
+.article-disclosure {
+  margin: 0 0 20px;
+  padding: 14px 16px;
+  border-left: 3px solid var(--accent);
+  background: var(--soft);
+  font-size: 15px;
+  color: var(--ink);
+}
 .article-cta {
   margin: 40px 0 28px;
   padding: 28px 24px;
