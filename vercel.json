@@ -68,6 +68,13 @@
     { "source": "/resources/how-many-pages-does-a-20-person-b2b-company-need-to-show-up-in-ai-search", "destination": "/resources/how-many-pages-does-a-20-person-b2b-company-need-to-show-up-in-ai-search/", "permanent": true },
     { "source": "/resources/how-many-pages-does-a-20-person-b2b-company-need-to-show-up-in-ai-search/index.html", "destination": "/resources/how-many-pages-does-a-20-person-b2b-company-need-to-show-up-in-ai-search/", "permanent": true },
     { "source": "/resources/what-is-zero-click-search", "destination": "/resources/what-is-zero-click-search/", "permanent": true },
-    { "source": "/resources/what-is-zero-click-search/index.html", "destination": "/resources/what-is-zero-click-search/", "permanent": true }
+    { "source": "/resources/what-is-zero-click-search/index.html", "destination": "/resources/what-is-zero-click-search/", "permanent": true },
+
+    { "source": "/brand-voice.md", "destination": "/404.html", "permanent": true },
+    { "source": "/linkedin-content.md", "destination": "/404.html", "permanent": true },
+    { "source": "/CLAUDE.md", "destination": "/404.html", "permanent": true },
+    { "source": "/TODOS.md", "destination": "/404.html", "permanent": true },
+    { "source": "/SEO-NOTES.md", "destination": "/404.html", "permanent": true },
+    { "source": "/README.md", "destination": "/404.html", "permanent": true }
   ]
 }

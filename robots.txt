@@ -3,6 +3,11 @@ Allow: /
 Disallow: /logo-font-options.html
 Disallow: /linkedin/
 Disallow: /resources/
+Disallow: /brand-voice.md
+Disallow: /linkedin-content.md
+Disallow: /CLAUDE.md
+Disallow: /TODOS.md
+Disallow: /SEO-NOTES.md
 
 Sitemap: https://www.runbloom.ai/sitemap.xml
 # llms.txt: https://www.runbloom.ai/llms.txt
