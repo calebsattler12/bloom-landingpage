@@ -2213,11 +2213,16 @@ body.modal-open { overflow: hidden; }
   margin: 0 auto;
   padding: 48px 48px 72px;
 }
-.snap-split h1 {
+.snap-split h1,
+.snap-split h2 {
   margin: 0;
   font-size: clamp(40px, 5vw, 64px);
   letter-spacing: -.05em;
   line-height: 1.02;
+  color: #fff;
+}
+.snap-band {
+  background: #0B0B0F;
   color: #fff;
 }
 .snap-split .lede {
@@ -2227,20 +2232,28 @@ body.modal-open { overflow: hidden; }
   font-size: 16px;
   line-height: 1.5;
 }
-.snapshot-page .snap-form { margin-top: 28px; max-width: 420px; }
-.snapshot-page .snap-form .field-label { color: rgba(255,255,255,.55); }
+.snapshot-page .snap-form,
+.snap-band .snap-form { margin-top: 28px; max-width: 420px; }
+.snapshot-page .snap-form .field-label,
+.snap-band .snap-form .field-label { color: rgba(255,255,255,.55); }
 .snapshot-page .snap-form input,
-.snapshot-page .snap-form select {
+.snapshot-page .snap-form select,
+.snap-band .snap-form input,
+.snap-band .snap-form select {
   color: #fff;
   background: transparent;
   border: 1px solid rgba(255,255,255,.28);
   border-radius: 10px;
   padding: 14px 14px;
 }
-.snapshot-page .snap-form input::placeholder { color: rgba(255,255,255,.38); }
-.snapshot-page .snap-form select option { color: #0B0B0F; }
+.snapshot-page .snap-form input::placeholder,
+.snap-band .snap-form input::placeholder { color: rgba(255,255,255,.38); }
+.snapshot-page .snap-form select option,
+.snap-band .snap-form select option { color: #0B0B0F; }
 .snapshot-page .snap-form input:focus,
-.snapshot-page .snap-form select:focus { border-color: #fff; }
+.snapshot-page .snap-form select:focus,
+.snap-band .snap-form input:focus,
+.snap-band .snap-form select:focus { border-color: #fff; }
 .btn-on-dark {
   width: 100%;
   background: #fff !important;
@@ -2305,4 +2318,5 @@ body.modal-open { overflow: hidden; }
 .snapshot-page .kicker { color: rgba(255,255,255,.5); }
 .snapshot-page .quote-card { background: #16161c; color: #fff; }
 .snapshot-page .quote-card cite { color: rgba(255,255,255,.55); }
-.snapshot-page .form-error { color: #ffb4b4; }
+.snapshot-page .form-error,
+.snap-band .form-error { color: #ffb4b4; }

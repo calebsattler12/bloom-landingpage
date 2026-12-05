@@ -271,12 +271,12 @@
   </div>
 </section>
 
-<section class="section snap-panel-section" id="snapshot" aria-labelledby="snapshot-title" data-reveal>
-  <div class="inner snap-panel-row">
-    <div class="snap-panel">
-      <h2 id="snapshot-title">Get your free snapshot</h2>
-      <p class="snap-panel-lede">Website and work email. We email the report.</p>
-      <form class="snap-form panel-form" data-snapshot-form action="/api/snapshot" method="post">
+<section class="snap-band" id="snapshot" aria-labelledby="snapshot-title">
+  <div class="snap-split">
+    <div class="snap-split-copy">
+      <h2 id="snapshot-title">Get your free snapshot today<span class="on-light" aria-hidden="true"></span></h2>
+      <p class="lede">See how your company shows up in AI answers and Google search, and where competitors get named instead.</p>
+      <form class="snap-form" data-snapshot-form action="/api/snapshot" method="post">
         <label>
           <span class="field-label">Website URL</span>
           <input type="url" name="url" required placeholder="https://yourcompany.com" autocomplete="url" inputmode="url" spellcheck="false" aria-describedby="snapshot-error">
@@ -316,17 +316,26 @@
         <input type="hidden" name="landing_page" value="">
         <label class="hp" aria-hidden="true"><span>Company</span><input type="text" name="company" tabindex="-1" autocomplete="off"></label>
         <div class="field-submit">
-          <button class="btn btn-primary" type="submit">Get your free snapshot</button>
+          <button class="btn btn-on-dark" type="submit">Get your free snapshot</button>
           <div class="form-live" aria-live="polite">
             <p class="form-error" id="snapshot-error" data-snapshot-error tabindex="-1" hidden></p>
           </div>
         </div>
       </form>
+      <p class="snap-insights-label">Get insights into:</p>
+      <ul class="snap-insights">
+        <li>AI visibility</li>
+        <li>Source citations</li>
+        <li>Buyer-question gaps</li>
+        <li>Competitor shortlists</li>
+      </ul>
     </div>
-    <a class="report-preview" href="/snapshot/sample/">
-      <img src="/snapshot/sample-report-preview.jpg" width="1000" height="1286" alt="Preview of a Bloom free snapshot with company names blurred" loading="lazy" decoding="async">
-      <span>Sample snapshot · company names hidden</span>
-    </a>
+    <aside class="snap-report">
+      <a class="snap-report-paper" href="/snapshot/sample/">
+        <img src="/snapshot/sample-report.jpg" width="1100" height="7421" alt="Sample Bloom snapshot: who AI recommends, with company names hidden">
+      </a>
+      <p class="snap-report-caption"><a href="/snapshot/sample/">Sample snapshot · names hidden</a></p>
+    </aside>
   </div>
 </section>
 
