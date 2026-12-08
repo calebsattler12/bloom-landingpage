@@ -62,18 +62,22 @@ export default async function handler(req, res) {
   const email = String(body.email || "").trim().toLowerCase();
   const website = normalizeUrl(body.url || body.website);
   const competitors = String(body.competitors || "").trim().slice(0, 300);
+  const forClient = body.for_client === true || body.for_client === "yes" || body.for_client === "true";
+  const clientWebsite = normalizeUrl(body.client_website);
   if (!isEmail(email) || !website) {
     return res.status(400).json({ ok: false, error: "Enter a website URL and email." });
   }
 
   try {
     const result = await sendLeadEmail({
-      subject: "New free snapshot request",
+      subject: forClient ? "New free snapshot request (for a client)" : "New free snapshot request",
       replyTo: email,
       fields: [
         { label: "Website", value: website },
         { label: "Email", value: email },
         { label: "Competitors", value: competitors || "(not provided)" },
+        { label: "For a client", value: forClient ? "Yes" : "No" },
+        { label: "Client website", value: clientWebsite || "(not provided)" },
         ...attributionFields(body),
         { label: "source", value: "runbloom.ai free snapshot" },
       ],

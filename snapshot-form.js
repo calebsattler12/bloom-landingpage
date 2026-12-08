@@ -110,6 +110,17 @@
     });
   }
 
+  function normalizeUrl(value) {
+    var trimmed = String(value || "").trim();
+    if (!trimmed) return "";
+    if (/^(javascript|data|vbscript):/i.test(trimmed)) return "";
+    trimmed = trimmed.replace(/^\/+/, "");
+    if (/^https?:\/\//i.test(trimmed)) return trimmed;
+    return "https://" + trimmed;
+  }
+
+  var SNAPSHOT_ERROR = "Something went wrong. Email caleb@runbloom.ai and we will send your snapshot.";
+
   async function send(payload) {
     const response = await fetch("/api/snapshot", {
       method: "POST",
@@ -134,6 +145,18 @@
       window.BloomAttribution.bindHeardAbout(form);
     }
 
+    var clientToggle = form.querySelector('[name="for_client"]');
+    var clientWrap = form.querySelector("[data-client-site-wrap]");
+    if (clientToggle && clientWrap) {
+      clientToggle.addEventListener("change", function () {
+        clientWrap.hidden = !clientToggle.checked;
+        if (!clientToggle.checked) {
+          var clientInput = clientWrap.querySelector("input");
+          if (clientInput) clientInput.value = "";
+        }
+      });
+    }
+
     form.addEventListener("submit", async function (event) {
       event.preventDefault();
       if (errorEl) {
@@ -146,11 +169,24 @@
           ? window.BloomAttribution.attributionPayload(form)
           : {};
 
+      const website = normalizeUrl((form.querySelector('[name="url"]') || {}).value || "");
+      const email = ((form.querySelector('[name="email"]') || {}).value || "").trim();
+      if (!website || !email) {
+        if (errorEl) {
+          errorEl.hidden = false;
+          errorEl.textContent = "Enter a website and a work email.";
+          errorEl.focus();
+        }
+        return;
+      }
+
       const payload = Object.assign(
         {
-          url: ((form.querySelector('[name="url"]') || {}).value || "").trim(),
-          email: ((form.querySelector('[name="email"]') || {}).value || "").trim(),
+          url: website,
+          email: email,
           competitors: ((form.querySelector('[name="competitors"]') || {}).value || "").trim(),
+          for_client: !!(clientToggle && clientToggle.checked),
+          client_website: normalizeUrl((form.querySelector('[name="client_website"]') || {}).value || ""),
           company: ((form.querySelector('[name="company"]') || {}).value || "").trim(),
         },
         attr
@@ -178,7 +214,7 @@
         track("snapshot_submit_error");
         if (errorEl) {
           errorEl.hidden = false;
-          errorEl.textContent = error.message || "Could not send the request. Try again.";
+          errorEl.textContent = SNAPSHOT_ERROR;
           errorEl.focus();
         }
       } finally {

@@ -2,7 +2,7 @@
 :root {
   --radius: 8px;
   --max: 1120px;
-  --section-y: 80px;
+  --section-y: 64px;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --dur-ui: 180ms;
   --dur-reveal: 420ms;
@@ -109,6 +109,7 @@ h1, h2, h3 { text-wrap: pretty; }
 }
 .cta-link:hover { color: var(--accent); }
 .btn-sm { padding: 10px 14px !important; font-size: 14px !important; min-height: 44px; }
+.nav-cta-short { display: none; }
 .text-link {
   color: var(--ink);
   font-size: 15px;
@@ -530,7 +531,7 @@ label[hidden] {
   margin-top: 14px;
   padding: 0 10px 6px;
   font-family: "Geist Mono", ui-monospace, monospace;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: .08em;
   text-transform: uppercase;
   color: rgba(255,255,255,.35);
@@ -564,7 +565,7 @@ label[hidden] {
   line-height: 1.2;
 }
 .dash-sync {
-  font-size: 11px;
+  font-size: 12px;
   color: rgba(255,255,255,.4);
   font-family: "Geist Mono", ui-monospace, monospace;
 }
@@ -630,7 +631,7 @@ label[hidden] {
 .dash-wire .meta {
   display: block;
   margin-top: 6px;
-  font-size: 11px;
+  font-size: 12px;
   color: rgba(255,255,255,.4);
   font-family: "Geist Mono", ui-monospace, monospace;
 }
@@ -663,7 +664,7 @@ label[hidden] {
 .pillar-coa .eyebrow {
   margin: 0;
   font-family: "Geist Mono", ui-monospace, monospace;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: .06em;
   text-transform: uppercase;
   color: var(--accent);
@@ -973,7 +974,7 @@ label[hidden] {
 }
 .flow-card-review .flow-loop {
   font-family: "Geist Mono", ui-monospace, monospace;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: .02em;
   color: var(--accent);
 }
@@ -1015,7 +1016,7 @@ label[hidden] {
   top: -18px;
   font-style: normal;
   font-family: "Geist Mono", ui-monospace, monospace;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--accent);
   white-space: nowrap;
 }
@@ -1080,28 +1081,25 @@ label[hidden] {
 .logo-marquee {
   margin-top: 28px;
   overflow: hidden;
+  max-width: 100%;
 }
-.logo-marquee:has(.logo-marquee-window) { overflow: visible; }
 .logo-marquee-window {
   overflow: hidden;
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  max-width: 100%;
 }
 .logo-marquee-track {
   display: flex;
   align-items: center;
-  gap: 64px;
-  width: max-content;
-  animation: logo-marquee 28s linear infinite;
-}
-.logo-marquee:hover .logo-marquee-track,
-.logo-marquee:focus-within .logo-marquee-track {
-  animation-play-state: paused;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 28px 48px;
+  width: auto;
+  max-width: 100%;
 }
 .logo-marquee-track img {
-  height: 36px;
+  height: 56px;
   width: auto;
-  max-width: 160px;
+  max-width: 180px;
   object-fit: contain;
   flex: 0 0 auto;
   background: transparent;
@@ -1109,7 +1107,7 @@ label[hidden] {
   box-shadow: none;
   padding: 0;
   filter: none;
-  opacity: .85;
+  opacity: 1;
 }
 @keyframes logo-marquee {
   from { transform: translateX(0); }
@@ -1172,7 +1170,7 @@ label[hidden] {
 }
 .chart-card h3 { margin: 0 0 4px; font-size: 15px; }
 .chart-card .ex {
-  font-size: 11px;
+  font-size: 12px;
   font-family: "Geist Mono", ui-monospace, monospace;
   color: var(--muted);
   margin-bottom: 12px;
@@ -1268,7 +1266,7 @@ label[hidden] {
   align-items: center;
   align-self: flex-start;
   font-family: "Geist Mono", ui-monospace, monospace;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: .06em;
   text-transform: uppercase;
   color: var(--muted);
@@ -1335,7 +1333,7 @@ label[hidden] {
 .compare-breakdown-label {
   margin: 16px 0 10px;
   font-family: "Geist Mono", ui-monospace, monospace;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -1384,7 +1382,7 @@ label[hidden] {
   right: 16px;
   margin: 0;
   font-family: "Geist Mono", ui-monospace, monospace;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: .04em;
   text-transform: none;
   background: #fff;
@@ -1837,7 +1835,7 @@ body.modal-open { overflow: hidden; }
 .kh-list { padding-top: 0; }
 .kh-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 20px;
 }
 .kh-card {
@@ -1910,11 +1908,13 @@ body.modal-open { overflow: hidden; }
   aspect-ratio: 1;
   border-radius: 16px;
   background: var(--soft);
-  border: 1px dashed rgba(11,11,15,.18);
-  display: grid;
-  place-items: center;
-  text-align: center;
-  padding: 16px;
+  overflow: hidden;
+}
+.about-headshot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
 }
 .about-founder-copy p {
   margin: 0 0 14px;
@@ -2082,7 +2082,7 @@ body.modal-open { overflow: hidden; }
 .article-body th {
   background: var(--soft);
   font-family: "Geist Mono", ui-monospace, monospace;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: .05em;
   text-transform: uppercase;
   color: var(--muted);
@@ -2320,3 +2320,195 @@ body.modal-open { overflow: hidden; }
 .snapshot-page .quote-card cite { color: rgba(255,255,255,.55); }
 .snapshot-page .form-error,
 .snap-band .form-error { color: #ffb4b4; }
+
+.check-field {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 1.4;
+  color: inherit;
+}
+.check-field input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: #3355FF;
+  flex: 0 0 auto;
+}
+.field-optional {
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.snap-alt {
+  margin: 18px 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: rgba(255,255,255,.72);
+}
+.snap-alt a { color: #fff; }
+.price-outcome {
+  margin: 10px 0 0;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.why-grid .n {
+  display: block;
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: .06em;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.compare-card .approach {
+  margin: 12px 0 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.compare-card--ours .approach { color: var(--ink); }
+
+.article-toc {
+  margin: 0 0 28px;
+  padding: 16px 18px;
+  background: var(--soft);
+  border-radius: 12px;
+}
+.article-toc p {
+  margin: 0 0 8px;
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.article-toc ol {
+  margin: 0;
+  padding-left: 1.2em;
+}
+.article-toc li { margin: 4px 0; font-size: 14px; }
+.article-toc a { color: var(--ink); text-decoration: none; }
+.article-toc a:hover { color: var(--accent); }
+.article-steps {
+  margin: 0 0 28px;
+  padding: 16px 18px 8px;
+  border: 1px solid rgba(11,11,15,.08);
+  border-radius: 12px;
+}
+.article-steps ol {
+  margin: 0;
+  padding-left: 1.2em;
+}
+.article-steps li { margin: 0 0 8px; }
+.article-steps figcaption {
+  margin: 4px 0 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.article-cta-mid { margin: 28px 0; padding: 18px 20px; }
+.article-cta-mid p { margin: 0; }
+
+.hero-dashboard {
+  background: #F4F5F8;
+  color: var(--ink);
+  box-shadow: 0 18px 40px rgba(11,11,15,.08);
+}
+.dash-side {
+  background: #fff;
+  border-right-color: rgba(11,11,15,.08);
+}
+.dash-nav li { color: var(--muted); }
+.dash-nav li.is-active {
+  background: rgba(51,85,255,.1);
+  color: var(--ink);
+}
+.dash-nav .group { color: var(--slate); }
+.dash-top .when,
+.dash-sync,
+.dash-card .label,
+.dash-card .delta,
+.dash-list li,
+.dash-wire .meta { color: var(--muted); }
+.dash-card {
+  background: #fff;
+  border-color: rgba(11,11,15,.08);
+}
+.dash-list .score,
+.dash-wire,
+.dash-wire strong { color: var(--ink); }
+
+.snap-split > *,
+.hero-dashboard,
+.hero-stage,
+.kh-grid > *,
+.about-founder > *,
+.cs-grid > *,
+.compare-grid > *,
+.levels > *,
+.gap-grid > *,
+.why-grid > *,
+.quote-grid > * {
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  :root { --section-y: 48px; }
+  nav.top {
+    flex-wrap: nowrap;
+    gap: 8px;
+    padding: 10px 16px;
+  }
+  nav.top .nav-actions { flex-wrap: nowrap; gap: 8px; }
+  nav.top .wordmark { font-size: 24px; }
+  nav.top .nav-actions .btn-primary.btn-sm {
+    font-size: 13px !important;
+    padding: 8px 10px !important;
+  }
+  nav.top .nav-cta-full { display: none; }
+  nav.top .nav-cta-short { display: inline; }
+  nav.top .nav-actions .btn-secondary,
+  nav.top .nav-actions .nav-page { display: none !important; }
+  .snap-split,
+  .snap-report-top,
+  .snap-score-row,
+  .kh-grid,
+  .about-founder,
+  .cs-grid,
+  .hero-dashboard,
+  .dash-cards,
+  .dash-row,
+  .pillar-grid-coa,
+  .levels,
+  .compare-grid,
+  .why-grid,
+  .gap-grid,
+  .days,
+  .site-footer .foot-grid,
+  .quote-grid {
+    grid-template-columns: 1fr;
+  }
+  .snap-split {
+    padding: 36px 24px 48px;
+    gap: 28px;
+  }
+  .logo-marquee,
+  .logo-marquee-window,
+  .hero-stage,
+  .inner,
+  .article,
+  .article-header,
+  .snap-report,
+  .snap-report-paper {
+    max-width: 100%;
+  }
+  .hero-copy h1 { font-size: 34px; }
+  .hero-mark {
+    display: inline-block;
+    font-size: 0.78em;
+    white-space: nowrap;
+  }
+  .founder-row .section-cta { width: 100%; }
+}

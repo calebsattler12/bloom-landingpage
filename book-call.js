@@ -42,11 +42,11 @@
       '<form class="book-call-form" data-book-call-form action="/api/book-call" method="post" novalidate>' +
       '<label class="field-wide">' +
       '<span class="field-label">Company website</span>' +
-      '<input type="url" name="url" required placeholder="https://yourcompany.com" autocomplete="url" inputmode="url" spellcheck="false" aria-describedby="book-call-error">' +
+      '<input type="text" name="url" required placeholder="yourcompany.com" autocomplete="url" inputmode="url" spellcheck="false" aria-describedby="book-call-error">' +
       "</label>" +
       '<label class="field-wide">' +
       '<span class="field-label">Your role</span>' +
-      '<input type="text" name="role" required placeholder="Founder, marketing lead, …" autocomplete="organization-title" aria-describedby="book-call-error">' +
+      '<input type="text" name="role" required placeholder="Founder, fractional CMO, marketing lead" autocomplete="organization-title" aria-describedby="book-call-error">' +
       "</label>" +
       '<label class="field-wide">' +
       '<span class="field-label">What do you want help with?</span>' +
@@ -207,7 +207,7 @@
     } catch (error) {
       if (errorEl) {
         errorEl.hidden = false;
-        errorEl.textContent = error.message || "Could not send the request. Try again.";
+        errorEl.textContent = "Something went wrong. Email caleb@runbloom.ai to book a call.";
         errorEl.focus();
       }
     } finally {

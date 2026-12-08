@@ -10,11 +10,11 @@ Bloom is a done-for-you content library service for B2B software, SaaS, and prof
 
 ## Who it serves
 
-US founders and CEOs of B2B software, SaaS, or professional services companies, about 10 to 25 employees, with a salesperson but weak inbound.
+B2B software, SaaS, and professional services companies, often about 10 to 25 people, with a salesperson but weak inbound. That includes founders and CEOs, and fractional CMOs and marketing leaders who run marketing for several of these companies.
 
 ## Free snapshot
 
-Visitors submit a website URL and work email (optional competitors) at https://www.runbloom.ai/snapshot/ or on the homepage. Bloom emails a free snapshot of how often the company is named for buyer questions, and which sources AI cites. Call recordings are not required for the free snapshot.
+Visitors submit a website URL and work email (optional competitors) at https://www.runbloom.ai/snapshot/ or on the homepage. A bare domain is accepted. An optional note can say the snapshot is for a client, with that client's website. Bloom emails a free snapshot of how often the company is named for buyer questions, and which sources AI cites. Call recordings are not required for the free snapshot. A free 15-minute Loom teardown is available by emailing caleb@runbloom.ai.
 
 ## How the paid work runs
 
