@@ -12,6 +12,7 @@
 <title>Bloom AI · Get your free snapshot</title>
 <meta name="description" content="Enter your website. Bloom emails a free snapshot of how you show up in AI answers and Google search.">
 <link rel="canonical" href="https://www.runbloom.ai/snapshot/">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bloom AI">
@@ -24,6 +25,8 @@
 <meta name="twitter:description" content="Enter your website. Bloom emails a free snapshot of how you show up in AI and Google search.">
 <meta name="twitter:image" content="https://www.runbloom.ai/og-share.jpg">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" href="https://cdn.jsdelivr.net/fontsource/fonts/geist-sans@5.2.5/latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://cdn.jsdelivr.net/fontsource/fonts/geist-sans@5.2.5/latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"WebPage","name":"Get your free snapshot","url":"https://www.runbloom.ai/snapshot/"},
@@ -44,7 +47,7 @@
     <a href="/#pricing">Pricing</a>
   </div>
   <div class="nav-actions">
-    <a class="btn btn-primary btn-sm" href="#form">Get your free snapshot</a>
+    <a class="btn btn-primary btn-sm" href="#form"><span class="nav-cta-full">Get your free snapshot</span><span class="nav-cta-short">Free snapshot</span></a>
     <a class="btn btn-secondary btn-sm" href="https://calendar.app.google/zw5FN51UGRgyidLv7" target="_blank" rel="noopener">Book a call</a>
     <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="Menu">☰</button>
   </div>
@@ -52,8 +55,7 @@
     <a href="/#how">How it works</a>
     <a href="/snapshot/sample/">Sample</a>
     <a href="/#pricing">Pricing</a>
-    <a href="#form">Get your free snapshot</a>
-    <a href="https://calendar.app.google/zw5FN51UGRgyidLv7" target="_blank" rel="noopener">Book a call</a>
+    <a href="/#fractional">For fractional leaders</a>
   </div>
 </nav>
 
@@ -65,7 +67,7 @@
     <form class="snap-form" data-snapshot-form action="/api/snapshot" method="post">
         <label>
           <span class="field-label">Website URL</span>
-          <input type="url" name="url" required placeholder="https://yourcompany.com" autocomplete="url" inputmode="url" spellcheck="false" aria-describedby="snapshot-error">
+          <input type="text" name="url" required placeholder="yourcompany.com" autocomplete="url" inputmode="url" spellcheck="false" aria-describedby="snapshot-error">
         </label>
         <label>
           <span class="field-label">Work email</span>
@@ -74,6 +76,14 @@
         <label class="field-wide">
           <span class="field-label">Who are your top 2 competitors? <span style="font-weight:400">(optional)</span></span>
           <input type="text" name="competitors" placeholder="Competitor A, Competitor B" autocomplete="off" aria-describedby="snapshot-error">
+        </label>
+        <label class="check-field">
+          <input type="checkbox" name="for_client" value="yes">
+          <span>This is for a client I work with</span>
+        </label>
+        <label class="field-wide" data-client-site-wrap hidden>
+          <span class="field-label">Client website <span class="field-optional">(optional)</span></span>
+          <input type="text" name="client_website" placeholder="client.com" autocomplete="url" inputmode="url" spellcheck="false" aria-describedby="snapshot-error">
         </label>
         <label class="field-wide">
           <span class="field-label">How did you hear about us? <span style="font-weight:400">(optional)</span></span>
@@ -108,6 +118,7 @@
           </div>
         </div>
       </form>
+      <p class="snap-alt">Prefer a short video? <a href="mailto:caleb@runbloom.ai?subject=Free%2015-minute%20Loom%20teardown">Email caleb@runbloom.ai</a> for a free 15-minute Loom teardown.</p>
       <p class="snap-insights-label">Get insights into:</p>
       <ul class="snap-insights">
         <li>AI visibility</li>
@@ -118,7 +129,7 @@
     </div>
     <aside class="snap-report">
       <a class="snap-report-paper" href="/snapshot/sample/">
-        <img src="/snapshot/sample-report.jpg" width="1100" height="7421" alt="Sample Bloom snapshot: who AI recommends, with company names hidden">
+        <img src="/snapshot/sample-report-top.webp" width="640" height="931" alt="Sample Bloom snapshot: who AI recommends, with company names hidden" loading="lazy" decoding="async">
       </a>
       <p class="snap-report-caption"><a href="/snapshot/sample/">Sample snapshot · names hidden</a></p>
     </aside>
@@ -135,6 +146,7 @@
       <div class="foot-links">
         <a href="/#how">How it works</a>
         <a href="/about/">About</a>
+        <a href="/#fractional">For fractional marketing leaders</a>
         <a href="/case-studies/">Case studies</a>
         <a href="/snapshot/sample/">Sample</a>
         <a href="/#pricing">Pricing</a>
@@ -161,10 +173,10 @@
     </div>
   </div>
 </div>
-<script src="/attribution.js"></script>
-<script src="/site.js"></script>
-<script src="/book-call.js"></script>
-<script src="/snapshot-form.js"></script>
+<script defer src="/attribution.js"></script>
+<script defer src="/site.js"></script>
+<script defer src="/book-call.js"></script>
+<script defer src="/snapshot-form.js"></script>
 <script src="/linkedin-insight.js"></script>
 <noscript>
 <img height="1" width="1" style="display:none;" alt="" src="https://px.ads.linkedin.com/collect/?pid=10389140&fmt=gif" />

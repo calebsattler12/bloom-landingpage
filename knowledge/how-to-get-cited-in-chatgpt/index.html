@@ -11,6 +11,7 @@
 <title>How to Get Your B2B Company Cited in ChatGPT (2026)</title>
 <meta name="description" content="ChatGPT cites pages that answer the exact question a buyer asks. Here's how it picks sources and a step-by-step plan for small B2B teams.">
 <link rel="canonical" href="https://www.runbloom.ai/knowledge/how-to-get-cited-in-chatgpt/">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Bloom AI">
@@ -40,6 +41,8 @@
 ]}
 </script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" href="https://cdn.jsdelivr.net/fontsource/fonts/geist-sans@5.2.5/latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://cdn.jsdelivr.net/fontsource/fonts/geist-sans@5.2.5/latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/brand.css">
 <link rel="stylesheet" href="/site.css">
 </head>
@@ -51,7 +54,7 @@
   <a href="/" aria-label="Bloom"><span class="wordmark" translate="no">bloom<span class="light" aria-hidden="true"></span></span></a>
   <div class="nav-actions">
     <a class="nav-page" href="/knowledge/">Knowledge hub</a>
-    <a class="btn btn-primary btn-sm" href="/snapshot/">Get your free snapshot</a>
+    <a class="btn btn-primary btn-sm" href="/snapshot/"><span class="nav-cta-full">Get your free snapshot</span><span class="nav-cta-short">Free snapshot</span></a>
     <a class="btn btn-secondary btn-sm" href="https://calendar.app.google/zw5FN51UGRgyidLv7" target="_blank" rel="noopener">Book a call</a>
   </div>
 </nav>
@@ -67,7 +70,34 @@
   <div class="article-body">
     <p class="article-lede"><strong>Short answer:</strong> ChatGPT cites pages that answer the exact question a buyer asked, clearly enough to quote. To get cited, make sure OpenAI's search crawler can reach your site, publish one answer-first page for each real buyer question, and back every claim with something specific. Most small B2B companies aren't missing a trick. They're missing the page. Start with the questions your buyers already ask on sales calls.</p>
 
-    <h2>Key takeaways</h2>
+    <nav class="article-toc" aria-label="On this page">
+      <p>On this page</p>
+      <ol>
+      <li><a href="#key-takeaways">Key takeaways</a></li>
+      <li><a href="#what-s-the-difference-between-being-cited-named-and-ranked">What's the difference between being cited, named and ranked?</a></li>
+      <li><a href="#how-does-chatgpt-decide-which-pages-to-cite">How does ChatGPT decide which pages to cite?</a></li>
+      <li><a href="#how-do-you-get-cited-in-chatgpt-step-by-step">How do you get cited in ChatGPT, step by step?</a></li>
+      <li><a href="#what-doesn-t-help-or-matters-less-than-you-think">What doesn't help (or matters less than you think)?</a></li>
+      <li><a href="#do-you-need-aeo-software-to-get-cited-in-chatgpt">Do you need AEO software to get cited in ChatGPT?</a></li>
+      <li><a href="#what-does-a-30-day-plan-look-like-for-a-small-b2b-team">What does a 30-day plan look like for a small B2B team?</a></li>
+      <li><a href="#how-long-does-it-take-to-get-cited">How long does it take to get cited?</a></li>
+      <li><a href="#how-to-start">How to start</a></li>
+      <li><a href="#faq">Frequently asked questions</a></li>
+      <li><a href="#bloom-help-title">How Bloom helps</a></li>
+      <li><a href="#sources">Sources</a></li>
+      </ol>
+    </nav>
+    <figure class="article-steps">
+      <ol>
+        <li><strong>Buyer questions</strong> from calls and interviews</li>
+        <li><strong>Drafts</strong> your team approves in Slack</li>
+        <li><strong>Published pages</strong> on Webflow or WordPress</li>
+      </ol>
+      <figcaption>How a Bloom content library gets built.</figcaption>
+    </figure>
+
+
+    <h2 id="key-takeaways">Key takeaways</h2>
     <ul>
       <li>ChatGPT doesn't rank pages. When it searches the web, it rewrites the buyer's prompt into one or more targeted search queries, reads the results, and cites the sources that support its answer (OpenAI Help Center).</li>
       <li>To be eligible for ChatGPT search at all, your site has to allow <strong>OAI-SearchBot</strong>. Blocking GPTBot (the training crawler) is a separate setting and doesn't remove you from search (OpenAI crawler docs).</li>
@@ -76,7 +106,7 @@
       <li>67% of B2B buyers say they prefer a rep-free buying experience, and 45% said they used AI during a recent purchase (Gartner, March 2026). If ChatGPT can't find you, a lot of buyers won't either.</li>
     </ul>
 
-    <h2>What's the difference between being cited, named and ranked?</h2>
+    <h2 id="what-s-the-difference-between-being-cited-named-and-ranked">What's the difference between being cited, named and ranked?</h2>
     <p>These three get lumped together. They're different outcomes, and you work on them differently.</p>
     <div class="table-wrap" tabindex="0" role="region" aria-label="Cited, named, and ranked outcomes">
       <table>
@@ -108,7 +138,7 @@
     </div>
     <p>Ranking gets you in the pool. Specificity gets you picked.</p>
 
-    <h2>How does ChatGPT decide which pages to cite?</h2>
+    <h2 id="how-does-chatgpt-decide-which-pages-to-cite">How does ChatGPT decide which pages to cite?</h2>
     <p>OpenAI documents the basics, and they're worth knowing because they tell you what to build.</p>
     <ul>
       <li><strong>It searches when it needs current information.</strong> ChatGPT may search the web automatically when a question would benefit from up-to-date information, or when the user turns on Search.</li>
@@ -118,7 +148,7 @@
     </ul>
     <p>OpenAI doesn't publish a ranking formula. What the docs do make clear: your page has to be reachable, it has to show up for the rewritten queries, and it has to contain a passage that supports the answer. A page that answers one buyer question cleanly does all three better than a page that talks around ten.</p>
 
-    <h2>How do you get cited in ChatGPT, step by step?</h2>
+    <h2 id="how-do-you-get-cited-in-chatgpt-step-by-step">How do you get cited in ChatGPT, step by step?</h2>
     <h3>1. Make sure ChatGPT can actually reach your site</h3>
     <p>Check your robots.txt and your CDN or firewall settings. Allow <strong>OAI-SearchBot</strong> (search) and decide separately about <strong>GPTBot</strong> (training). OpenAI says robots.txt changes can take about 24 hours to take effect for search. While you're there, allow <strong>PerplexityBot</strong> and <strong>Googlebot</strong>, because the same pages can be cited in Perplexity and Google's AI features.</p>
     <p>Done looks like: robots.txt allows OAI-SearchBot, pages you want cited are allowed to be indexed, and no firewall rule challenging AI crawlers.</p>
@@ -129,7 +159,7 @@
 
     <h3>3. Collect the exact questions your buyers ask</h3>
     <p>Go through your recorded sales calls, demo notes, RFQs and support emails. Write down every question a prospect asked, word for word. Comparison questions, pricing questions and "does it work with X" questions are the most valuable, because they're the same prompts buyers type into ChatGPT.</p>
-    <p>Done looks like: a list of 30 to 100 real questions, each tagged with where it came from. If you want a head start, a <a href="/snapshot/">free AI visibility snapshot</a> shows which buyer questions name your competitors instead of you.</p>
+    <p>Done looks like: a list of 30 to 100 real questions, each tagged with where it came from. If you want a head start, a <a href="/snapshot/">free snapshot</a> shows which buyer questions name your competitors instead of you.</p>
 
     <h3>4. Build one answer-first page per question</h3>
     <p>Each page should answer its question in the first two or three sentences, then go deeper. Use the buyer's wording in the title and headings. Don't make a reader (or a model) scroll past a long intro to find the answer.</p>
@@ -151,7 +181,7 @@
     <p>Answers change from run to run. Pick 20 to 30 buyer questions, ask each one several times on a schedule, and track how often you're cited or named. In Google Analytics, watch referral traffic from chatgpt.com and other AI assistants.</p>
     <p>Done looks like: a monthly rate (named and cited, per question) you can compare month over month.</p>
 
-    <h2>What doesn't help (or matters less than you think)?</h2>
+    <h2 id="what-doesn-t-help-or-matters-less-than-you-think">What doesn't help (or matters less than you think)?</h2>
     <div class="table-wrap" tabindex="0" role="region" aria-label="Tactics that help less than you think">
       <table>
         <thead>
@@ -196,7 +226,7 @@
       </table>
     </div>
 
-    <h2>Do you need AEO software to get cited in ChatGPT?</h2>
+    <h2 id="do-you-need-aeo-software-to-get-cited-in-chatgpt">Do you need AEO software to get cited in ChatGPT?</h2>
     <p>No. Software can show you where you stand, but it doesn't write the pages that get cited. Someone still has to find the buyer questions, write answer-first pages and keep them current. There are four common ways to get that done:</p>
     <div class="table-wrap" tabindex="0" role="region" aria-label="Four ways to get answer-first pages done">
       <table>
@@ -243,7 +273,10 @@
     </div>
     <p class="article-disclosure">Disclosure: Bloom is a done-for-you content library service, so weigh our view accordingly. Whichever route you pick, the work is the same: real buyer questions, answer-first pages, honest measurement.</p>
 
-    <h2>What does a 30-day plan look like for a small B2B team?</h2>
+    <aside class="article-cta article-cta-mid">
+      <p>Want this checked on a real site? <a href="/snapshot/">Get your free snapshot</a>.</p>
+    </aside>
+    <h2 id="what-does-a-30-day-plan-look-like-for-a-small-b2b-team">What does a 30-day plan look like for a small B2B team?</h2>
     <div class="table-wrap" tabindex="0" role="region" aria-label="30-day plan for a small B2B team">
       <table>
         <thead>
@@ -283,11 +316,11 @@
       </table>
     </div>
 
-    <h2>How long does it take to get cited?</h2>
+    <h2 id="how-long-does-it-take-to-get-cited">How long does it take to get cited?</h2>
     <p>There's no honest fixed timeline. Some parts are fast: OpenAI says robots.txt changes take about 24 hours to register for search. Others aren't: Google says recrawling can take anywhere from several days to several months. Citations depend on whether your page is found for the rewritten queries and whether it's the clearest answer. That's why measuring rates over a few months beats checking one screenshot.</p>
     <p>In Bloom's experience, first citations typically show up within 30 to 90 days of publishing answer-first pages on a technically healthy site. That's a typical range from our work, not a guarantee. It depends on your category, your competitors and how quickly your pages get crawled.</p>
 
-    <h2>How to start</h2>
+    <h2 id="how-to-start">How to start</h2>
     <ol>
       <li>Check robots.txt for OAI-SearchBot, PerplexityBot and Googlebot today.</li>
       <li>Confirm your key pages are indexed in Google Search Console.</li>
@@ -326,7 +359,7 @@
     <aside class="article-cta" aria-labelledby="bloom-help-title">
       <h2 id="bloom-help-title">How Bloom helps</h2>
       <p>Bloom is a done-for-you content library service for B2B companies, not a software tool you have to run. We pull the real questions buyers ask on your sales calls, turn each one into an answer-first page, fix the technical issues that keep AI crawlers out, and publish after you approve each piece in Slack. Then we keep the library current.</p>
-      <p>Want to see which buyer questions ChatGPT answers with your competitors? The free AI search report is sent by email. <a href="/snapshot/sample/">See a sample snapshot</a>.</p>
+      <p>Want to see which buyer questions ChatGPT answers with your competitors? The free snapshot is sent by email. <a href="/snapshot/sample/">See a sample snapshot</a>.</p>
       <div class="section-cta">
         <a class="btn btn-primary" href="/snapshot/">Get your free snapshot</a>
         <a class="btn btn-secondary" href="https://calendar.app.google/zw5FN51UGRgyidLv7" target="_blank" rel="noopener">Book a call</a>
@@ -335,7 +368,7 @@
 
     <p>Related: <a href="/knowledge/b2b-content-library/">Why your B2B content library is your most underused marketing asset</a></p>
 
-    <h2>Sources</h2>
+    <h2 id="sources">Sources</h2>
     <ul class="article-sources">
       <li>OpenAI Help Center, <em>Searching the web with ChatGPT</em>: <a href="https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt" target="_blank" rel="noopener">help.openai.com</a></li>
       <li>OpenAI, <em>Overview of OpenAI crawlers</em>: <a href="https://developers.openai.com/api/docs/bots" target="_blank" rel="noopener">developers.openai.com</a></li>
@@ -359,6 +392,7 @@
       <div class="foot-links">
         <a href="/">Home</a>
         <a href="/about/">About</a>
+        <a href="/#fractional">For fractional marketing leaders</a>
         <a href="/case-studies/">Case studies</a>
         <a href="/knowledge/">Knowledge hub</a>
         <a href="/ai-info/">AI info</a>
@@ -373,9 +407,9 @@
     <p class="legal-line">© 2026 Bloom AI LLC</p>
   </div>
 </footer>
-<script src="/attribution.js"></script>
-<script src="/site.js"></script>
-<script src="/book-call.js"></script>
+<script defer src="/attribution.js"></script>
+<script defer src="/site.js"></script>
+<script defer src="/book-call.js"></script>
 <script src="/linkedin-insight.js"></script>
 </body>
 </html>

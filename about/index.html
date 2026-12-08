@@ -12,6 +12,7 @@
 <title>Bloom AI · About and founder</title>
 <meta name="description" content="Bloom is a done-for-you content library service for B2B businesses. Meet founder Caleb Sattler.">
 <link rel="canonical" href="https://www.runbloom.ai/about/">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bloom AI">
@@ -33,6 +34,8 @@
 ]}
 </script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" href="https://cdn.jsdelivr.net/fontsource/fonts/geist-sans@5.2.5/latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://cdn.jsdelivr.net/fontsource/fonts/geist-sans@5.2.5/latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/brand.css">
 <link rel="stylesheet" href="/site.css">
 </head>
@@ -43,7 +46,7 @@
 <nav class="top" aria-label="Primary">
   <a href="/" aria-label="Bloom"><span class="wordmark" translate="no">bloom<span class="light" aria-hidden="true"></span></span></a>
   <div class="nav-actions">
-    <a class="btn btn-primary btn-sm" href="/snapshot/">Get your free snapshot</a>
+    <a class="btn btn-primary btn-sm" href="/snapshot/"><span class="nav-cta-full">Get your free snapshot</span><span class="nav-cta-short">Free snapshot</span></a>
     <a class="btn btn-secondary btn-sm" href="https://calendar.app.google/zw5FN51UGRgyidLv7" target="_blank" rel="noopener">Book a call</a>
   </div>
 </nav>
@@ -53,7 +56,7 @@
     <div class="inner">
       <p class="kicker">About</p>
       <h1>We build the content library for B2B teams<span class="on-light" aria-hidden="true"></span></h1>
-      <p class="section-lede">Bloom is a done-for-you content library service. We build and maintain the library for B2B businesses so buyers and AI assistants can find you. AI search visibility is an outcome of that library.</p>
+      <p class="section-lede">Bloom is a done-for-you content library service for B2B businesses and the fractional marketing leaders who run their marketing. We build and maintain the library so buyers and AI assistants can find you. AI search visibility is an outcome of that library.</p>
     </div>
   </header>
 
@@ -75,16 +78,14 @@
       <p class="kicker" data-reveal-copy>Founder</p>
       <h2 id="founder" data-reveal-copy>Caleb Sattler</h2>
       <div class="about-founder" data-reveal-item>
-        <div class="about-headshot" role="img" aria-label="TODO: founder headshot">
-          <span class="todo-note">TODO: headshot</span>
+        <div class="about-headshot">
+          <img src="/preview/caleb.jpg" width="800" height="800" alt="Caleb Sattler, founder of Bloom">
         </div>
         <div class="about-founder-copy">
-          <p>Caleb Sattler is the founder of Bloom (Bloom AI LLC), based in Utah. He runs the company and is the public contact for sales and partnerships.</p>
-          <p class="todo-note">TODO: short founder bio (background, prior work, why Bloom).</p>
-          <p class="todo-note">TODO: credentials or notable proof points (only after they are verified for public use).</p>
+          <p>Caleb Sattler is the founder of Bloom (Bloom AI LLC), based in Utah. He runs the company and is the public contact for sales and partnerships. He also writes the guides in the <a class="text-link" href="/knowledge/">knowledge hub</a>.</p>
           <p>Email <a class="text-link" href="mailto:caleb@runbloom.ai">caleb@runbloom.ai</a>, or <a class="text-link" href="https://www.linkedin.com/in/caleb-sattler-357aa534b" target="_blank" rel="noopener">connect on LinkedIn</a>.</p>
           <div class="section-cta">
-            <a class="btn btn-accent" href="https://calendar.app.google/zw5FN51UGRgyidLv7" target="_blank" rel="noopener">Book a call</a>
+            <a class="btn btn-secondary" href="https://calendar.app.google/zw5FN51UGRgyidLv7" target="_blank" rel="noopener">Book a call</a>
             <a class="btn btn-secondary" href="https://www.linkedin.com/in/caleb-sattler-357aa534b" target="_blank" rel="noopener">Caleb on LinkedIn</a>
           </div>
         </div>
@@ -104,6 +105,7 @@
       <div class="foot-links">
         <a href="/">Home</a>
         <a href="/about/">About</a>
+        <a href="/#fractional">For fractional marketing leaders</a>
         <a href="/case-studies/">Case studies</a>
         <a href="/knowledge/">Knowledge hub</a>
         <a href="/ai-info/">AI info</a>
@@ -118,9 +120,9 @@
     <p class="legal-line">© 2026 Bloom AI LLC</p>
   </div>
 </footer>
-<script src="/attribution.js"></script>
-<script src="/site.js"></script>
-<script src="/book-call.js"></script>
+<script defer src="/attribution.js"></script>
+<script defer src="/site.js"></script>
+<script defer src="/book-call.js"></script>
 <script src="/linkedin-insight.js"></script>
 </body>
 </html>

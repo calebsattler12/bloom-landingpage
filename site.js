@@ -65,13 +65,10 @@
         });
       }
       appendSet(false);
-      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        appendSet(true);
-      }
     });
   } else {
     document.querySelectorAll("[data-logo-row]").forEach(function (row) {
-      row.innerHTML = '<p class="todo-note">TODO_LOGO: add client marks to /logos/clients/</p>';
+      row.innerHTML = "";
     });
   }
 
