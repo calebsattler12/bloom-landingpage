@@ -3,7 +3,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.runbloom.ai/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://www.runbloom.ai/about/</loc>
@@ -11,7 +11,7 @@
   </url>
   <url>
     <loc>https://www.runbloom.ai/ai-info/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://www.runbloom.ai/case-studies/</loc>
@@ -19,7 +19,11 @@
   </url>
   <url>
     <loc>https://www.runbloom.ai/knowledge/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://www.runbloom.ai/knowledge/aeo-agency-pricing/</loc>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.runbloom.ai/knowledge/b2b-content-library/</loc>
@@ -27,11 +31,23 @@
   </url>
   <url>
     <loc>https://www.runbloom.ai/knowledge/best-aeo-agencies-small-b2b/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://www.runbloom.ai/knowledge/bloom-vs-grow-and-convert/</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://www.runbloom.ai/knowledge/bloom-vs-peec-ai/</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://www.runbloom.ai/knowledge/bloom-vs-profound/</loc>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.runbloom.ai/knowledge/how-to-get-cited-in-chatgpt/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://www.runbloom.ai/privacy/</loc>
@@ -39,7 +55,7 @@
   </url>
   <url>
     <loc>https://www.runbloom.ai/snapshot/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://www.runbloom.ai/snapshot/sample/</loc>
