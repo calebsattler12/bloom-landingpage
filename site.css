@@ -1185,7 +1185,7 @@ label[hidden] {
   gap: 16px;
   margin-top: 28px;
 }
-.why-grid { grid-template-columns: repeat(3, 1fr); }
+.why-grid { grid-template-columns: repeat(3, 1fr); list-style: none; padding: 0; margin-left: 0; }
 .pillar-grid { grid-template-columns: repeat(3, 1fr); list-style: none; padding: 0; margin-left: 0; }
 .why-grid li,
 .pillar-grid li {
