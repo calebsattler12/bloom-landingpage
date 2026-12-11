@@ -1013,13 +1013,14 @@ label[hidden] {
 .impact-card ul {
   margin: 16px 0 0;
   padding-left: 1.2em;
+  list-style: disc;
   display: grid;
   gap: 8px;
   font-size: 15px;
   line-height: 1.5;
   color: var(--ink);
 }
-.impact-card ul li::marker { color: var(--muted); }
+.impact-card ul li::marker { color: var(--accent); }
 @media (max-width: 900px) {
   .impact-grid { grid-template-columns: 1fr; }
   .impact-card { padding: 24px 20px; }
