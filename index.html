@@ -195,36 +195,38 @@
 
 <section class="hero-follow" aria-label="Example buyer question" data-reveal>
   <div class="inner hero-visuals">
-    <div class="ai-mock" role="img" aria-label="Example ChatGPT-style answer that names a competitor instead of your company">
-      <div class="ai-mock-chrome">
-        <span class="ai-mock-brand" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5c1.2 1.8 3.2 2.7 5.5 1.8 1.4-.5 2.4-1.5 3-2.8"/><path d="M9 9.2c.6-.9 1.5-1.5 2.6-1.6 1.8-.2 3.4.9 4 2.5"/></svg>
-          ChatGPT
-        </span>
-        <span class="ai-mock-model">Example mock</span>
+    <figure class="chat-mock-wrap">
+    <div class="chat-mock" role="img" aria-label="Example ChatGPT-style answer that shortlists competitors and leaves your firm out">
+      <div class="chat-top" aria-hidden="true">
+        <span class="chat-model">ChatGPT <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+        <span class="chat-top-right"><span class="chat-share"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg> Share</span><span class="chat-me">Y</span></span>
       </div>
-      <div class="ai-mock-thread">
-        <div class="ai-msg ai-msg-user">
-          <p>What’s the best fractional CFO firm for a Series A startup?</p>
-        </div>
-        <div class="ai-msg ai-msg-assistant">
-          <span class="ai-avatar" aria-hidden="true"></span>
-          <div class="ai-bubble">
-            <p>Here are a few strong options teams use:</p>
-            <ol>
-              <li><strong>A competitor</strong>: often cited for comparison pages and category roundups.</li>
-              <li>Another firm with public case studies AI can cite.</li>
-              <li>A third option with recent reviews.</li>
-            </ol>
-            <p>Your firm is missing from the shortlist.</p>
+      <div class="chat-thread" aria-hidden="true">
+        <p class="chat-user">What’s the best fractional CFO firm for a Series A startup?</p>
+        <div class="chat-answer">
+          <p>For a Series A startup, these are the firms that come up most often:</p>
+          <ol>
+            <li><strong>Rival A</strong>: SaaS-focused, with board reporting and fundraising support. <span class="chat-cite">rivala.com</span></li>
+            <li><strong>Rival B</strong>: strong on financial models and investor updates. <span class="chat-cite">rivalb.com</span></li>
+            <li><strong>Rival C</strong>: lower monthly cost, good for early-stage teams. <span class="chat-cite">reddit.com</span></li>
+          </ol>
+          <p>If you share your budget and how soon you plan to raise, I can narrow this down.</p>
+          <div class="chat-actions">
+            <span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg></span><span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11v9H4v-9h3Zm0 0 4-7a2 2 0 0 1 2 2v4h5a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 16.8 20H7"/></svg></span><span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 13V4h3v9h-3Zm0 0-4 7a2 2 0 0 1-2-2v-4H6a2 2 0 0 1-2-2.3l1.2-6A2 2 0 0 1 7.2 4H17"/></svg></span><span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg></span>
+            <span class="chat-sources"><i></i><i></i><i></i> Sources</span>
           </div>
         </div>
       </div>
-      <div class="ai-mock-composer" aria-hidden="true">
-        <span>Ask anything</span>
-        <span class="ai-send"></span>
+      <div class="chat-composer" aria-hidden="true">
+        <span class="chat-plus"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        <span class="chat-placeholder">Ask anything</span>
+        <span class="chat-mic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
+        <span class="chat-voice"><i></i><i></i><i></i><i></i></span>
       </div>
+      <p class="chat-disclaimer" aria-hidden="true">ChatGPT can make mistakes. Check important info.</p>
     </div>
+    <figcaption class="chat-caption">Example answer. Your firm isn’t on the list.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -383,22 +385,29 @@
 <section class="section" id="how" aria-labelledby="how-title" data-reveal>
   <div class="inner">
     <p class="kicker" data-reveal-copy>What we do</p>
-    <h2 id="how-title" data-reveal-copy>Three areas of strength</h2>
-    <ol class="pillar-grid">
-      <li data-reveal-item>
+    <h2 id="how-title" data-reveal-copy>Two areas of impact</h2>
+    <ol class="impact-grid">
+      <li class="impact-card" data-reveal-item>
         <span class="n">1</span>
-        <h3>Technical health</h3>
-        <p>We check crawler access, llms.txt, schema, and indexing, then fix what is broken.</p>
+        <h3>Inbound Generation</h3>
+        <p class="impact-lede">Become the answer buyers find when they research your market.</p>
+        <ul>
+          <li>Content library built from real customer questions</li>
+          <li>Structured for AI search, so ChatGPT and Google cite you</li>
+          <li>Comparison pages that reach buyers mid-decision</li>
+          <li>Lead magnets that capture more of your site visitors</li>
+        </ul>
       </li>
-      <li data-reveal-item>
+      <li class="impact-card" data-reveal-item>
         <span class="n">2</span>
-        <h3>Performance visibility</h3>
-        <p>We track how you show up in AI answers, then report what moved.</p>
-      </li>
-      <li data-reveal-item>
-        <span class="n">3</span>
-        <h3>Content production</h3>
-        <p>We write answer-first pages in your expert’s voice. You approve every one in Slack.</p>
+        <h3>Improved Outbound</h3>
+        <p class="impact-lede">Give clients proof that you know their problem inside and out.</p>
+        <ul>
+          <li>In-depth library high-research buyers can vet</li>
+          <li>Playbooks and case studies reps send in sequences</li>
+          <li>LinkedIn posts that warm accounts before outreach</li>
+          <li>AI answer tracking that can replace HubSpot AEO tools</li>
+        </ul>
       </li>
     </ol>
   </div>
