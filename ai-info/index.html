@@ -36,76 +36,68 @@
 <link rel="stylesheet" href="/brand.css">
 <link rel="stylesheet" href="/site.css">
 <style>
-  html { color-scheme: dark; }
-  body.ai-info-page {
-    background: #0B0B0F;
-    color-scheme: dark;
-  }
   .ai-info-shell {
     min-height: 100vh;
-    background: #0B0B0F;
-  }
-  .ai-info-shell .top {
-    background: #fff;
-    border-bottom: 1px solid rgba(11,11,15,.08);
-    max-width: 760px;
-    margin: 0 auto;
-    width: 100%;
   }
   .ai-info-doc {
     max-width: 760px;
     margin: 0 auto;
-    background: #fff;
     color: var(--ink);
-    color-scheme: light;
     padding: 40px 48px 96px;
-    min-height: calc(100vh - 72px);
   }
   .ai-info-doc h1 {
     margin: 0;
     font-size: clamp(34px, 5vw, 48px);
-    letter-spacing: -.05em;
+    font-weight: 500;
+    letter-spacing: -.03em;
     line-height: 1.05;
   }
   .ai-info-doc .lede {
-    margin: 18px 0 0;
+    margin: 16px 0 0;
     font-size: 17px;
     line-height: 1.55;
     color: var(--muted);
     max-width: 38em;
   }
-  .ai-info-toc {
+  .ai-info-doc .ai-info-toc {
     margin: 28px 0 8px;
-    padding: 0;
+    padding: 16px 20px;
     list-style: none;
+    background: var(--soft);
+    border-radius: 12px;
   }
-  .ai-info-toc li {
+  .ai-info-doc .ai-info-toc li {
     margin: 0;
-    font-size: 15px;
-    line-height: 1.7;
+    font-size: 14px;
+    line-height: 1.8;
   }
-  .ai-info-toc a {
-    color: var(--muted);
+  .ai-info-doc .ai-info-toc li + li {
+    margin-top: 0;
+  }
+  .ai-info-doc .ai-info-toc a {
+    color: var(--ink);
     text-decoration: none;
   }
-  .ai-info-toc a:hover {
+  .ai-info-doc .ai-info-toc a:hover {
     color: var(--accent);
   }
-  .ai-info-toc .toc-nested {
-    margin: 0 0 0 18px;
+  .ai-info-doc .ai-info-toc .toc-nested {
+    margin: 0 0 0 16px;
     padding: 0;
     list-style: none;
   }
   .ai-info-doc h2 {
     margin: 40px 0 12px;
     font-size: 22px;
-    letter-spacing: -.03em;
+    font-weight: 500;
+    letter-spacing: -.02em;
     scroll-margin-top: 88px;
   }
   .ai-info-doc h3 {
-    margin: 28px 0 10px;
+    margin: 28px 0 8px;
     font-size: 17px;
-    letter-spacing: -.02em;
+    font-weight: 600;
+    letter-spacing: -.01em;
     scroll-margin-top: 88px;
   }
   .ai-info-doc p,
@@ -124,11 +116,10 @@
     color: var(--accent);
   }
   .ai-info-doc blockquote {
-    margin: 14px 0;
-    padding: 14px 16px;
+    margin: 16px 0;
+    padding: 16px;
     background: var(--soft);
     border-radius: 12px;
-    border-left: 3px solid var(--accent);
   }
   .ai-info-doc blockquote p {
     margin: 0;
