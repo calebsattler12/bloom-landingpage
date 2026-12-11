@@ -37,8 +37,8 @@ the point. End on the result or the next step, not hype.
 
 ## Product framing (locked)
 
-1. **Outcome first.** Hero: Turn your call data into content. Supporting
-   frame: get named in AI search; free snapshot first, then the pitch-deck
+1. **Outcome first.** Hero: Be the answer AI gives when buyers ask who to
+   hire. Supporting frame: turn call data into content; free snapshot first, then the pitch-deck
    story (problem, gap, why competitors win, three strengths, content
    pipeline, comparison, pick your pace).
 2. **Pain.** AI names your competitors, not you. Usual causes: missing

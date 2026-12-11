@@ -58,7 +58,7 @@ no build step, plus Vercel functions for lead forms.
 - **Fonts:** Geist (UI and headings), Geist Mono (labels)
 - **Logo:** `bloom` wordmark plus glowing light
 - **Architecture:** Coa-style homepage: centered hero + product dashboard stage, pillar strip, then problem/proof/pricing/FAQ
-- **Hero:** Turn your call data into content / Get named in AI search (blue highlight mark)
+- **Hero:** Be the answer AI gives when buyers ask who to hire ("the answer AI gives" in the blue highlight mark)
 - **Primary CTA:** black button → Get your free snapshot (`#snapshot` or `/snapshot/`)
 - **Secondary CTA:** text link Book a call → https://calendar.app.google/zw5FN51UGRgyidLv7
 - **Public email:** caleb@runbloom.ai (only address allowed on the public site / committed front-end)
