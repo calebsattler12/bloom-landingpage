@@ -2680,10 +2680,5 @@ body.modal-open { overflow: hidden; }
     max-width: 100%;
   }
   .hero-copy h1 { font-size: 34px; }
-  .hero-mark {
-    display: inline-block;
-    font-size: 0.78em;
-    white-space: nowrap;
-  }
   .founder-row .section-cta { width: 100%; }
 }
