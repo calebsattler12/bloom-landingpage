@@ -1981,6 +1981,20 @@ body.modal-open { overflow: hidden; }
   max-width: 16em;
 }
 .kh-list { padding-top: 0; }
+.kh-list + .kh-list { padding-top: 48px; }
+.kh-section-title,
+.section .kh-section-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -.01em;
+  line-height: 1.25;
+}
+.kh-section-lede {
+  margin: 4px 0 24px;
+  color: var(--muted);
+  font-size: 16px;
+}
 .kh-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -2021,7 +2035,9 @@ body.modal-open { overflow: hidden; }
   color: var(--muted);
 }
 .kh-card h2,
-.section .kh-card h2 {
+.section .kh-card h2,
+.kh-card h3,
+.section .kh-card h3 {
   margin: 0;
   font-size: 20px !important;
   font-weight: 500;
