@@ -2028,10 +2028,11 @@ body.modal-open { overflow: hidden; }
   width: 100%;
   height: auto;
 }
-.kh-card-meta {
-  margin: 0;
+.kh-card .kh-card-meta {
+  margin: -4px 0 0;
   font-family: "Geist Mono", ui-monospace, monospace;
-  font-size: 12px;
+  font-size: 11px;
+  line-height: 1.4;
   letter-spacing: 0;
   color: var(--muted);
 }
