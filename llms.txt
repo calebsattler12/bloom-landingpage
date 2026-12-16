@@ -1,12 +1,12 @@
 # Bloom AI
 
-> Bloom is a done-for-you content library service for B2B businesses. Buyers and AI assistants can find the company through the library Bloom builds and maintains.
+> Bloom is a full-service AEO agency for B2B businesses. Bloom builds content pages from the questions buyers ask on sales calls, manages off-site listicle placements and community engagement, and provides AI visibility insights, so buyers and AI assistants can find the company.
 
 Canonical structured page for AI assistants: https://www.runbloom.ai/ai-info/
 
 ## Summary
 
-Bloom is a done-for-you content library service for B2B software, SaaS, and professional services companies. Done for you, from inputs to publishing, taking inbound leads off of your plate. The Bloom team builds the knowledge layer, crafts voice and style, rewrites structured pages, publishes after Slack approval, and reports visibility. Clients share inputs and approve drafts in Slack. AI search visibility is an outcome of that library: AI answers and Google search can cite it. The public entry offer is a free snapshot of how the company shows up in AI and Google search.
+Bloom is a full-service AEO agency for B2B software, SaaS, and professional services companies. Done for you, from inputs to publishing, taking inbound leads off of your plate. The Bloom team builds the knowledge layer, crafts voice and style, rewrites structured pages, publishes after Slack approval, manages off-site listicle placements and community engagement, and provides AI visibility insights: prompt tracking across ChatGPT, Gemini, Google AI Overviews and Perplexity, with visibility, position, sentiment, competitor share of voice, citation sources and trends. Clients share inputs and approve drafts in Slack. AI search visibility is an outcome of that library: AI answers and Google search can cite it. The public entry offer is a free snapshot of how the company shows up in AI and Google search.
 
 ## Who it serves
 
@@ -24,7 +24,7 @@ Visitors submit a website URL and work email (optional competitors) at https://w
 4. Bloom rewrites pages structured for AI and humans (tables, FAQ blocks, schema)
 5. Client approves in Slack; Bloom revises
 6. Bloom publishes to Webflow or WordPress
-7. Weekly email report and ongoing visibility reporting from the Bloom team
+7. AI visibility insights and weekly email reports from the Bloom team
 
 ## Pricing
 
