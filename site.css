@@ -1280,16 +1280,17 @@ label[hidden] {
 .logo-marquee-track {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   flex-wrap: wrap;
-  gap: 28px 48px;
+  gap: 24px 64px;
   width: auto;
   max-width: 100%;
+  min-height: 64px;
 }
 .logo-marquee-track img {
-  height: 56px;
+  height: 40px;
   width: auto;
-  max-width: 180px;
+  max-width: 200px;
   object-fit: contain;
   flex: 0 0 auto;
   background: transparent;
@@ -1310,7 +1311,7 @@ label[hidden] {
     flex-wrap: wrap;
     width: auto;
     max-width: 100%;
-    gap: 36px 48px;
+    gap: 24px 64px;
   }
 }
 .todo-note {
@@ -2506,4 +2507,8 @@ body.modal-open { overflow: hidden; }
   }
   .hero-copy h1 { font-size: 34px; }
   .founder-row .section-cta { width: 100%; }
+}
+
+@media (max-width: 600px) {
+  .logo-marquee-track { gap: 20px 40px; }
 }

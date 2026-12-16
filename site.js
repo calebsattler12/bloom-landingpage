@@ -59,8 +59,10 @@
           if (ariaHidden) img.setAttribute("aria-hidden", "true");
           img.loading = "lazy";
           img.decoding = "async";
-          img.width = 140;
-          img.height = 48;
+          const h = logo.display || 40;
+          img.height = h;
+          img.width = logo.width && logo.height ? Math.round(h * logo.width / logo.height) : h;
+          img.style.height = h + "px";
           row.appendChild(img);
         });
       }
