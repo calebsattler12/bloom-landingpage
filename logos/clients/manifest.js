@@ -1,5 +1,5 @@
-// height: display height in px. Each file is cropped to the logo itself, so
-// heights are tuned by eye to give the marks a similar visual weight.
+// width/height: file size in px. display: height shown on the page. Each file is
+// cropped to the logo itself, and display is tuned by eye so the marks look even.
 // Diversifi is hidden for now (file kept in this folder).
 window.BLOOM_CLIENT_LOGOS = [
   { src: "/logos/clients/coa-wealth.png", alt: "Coa Wealth", width: 167, height: 52, display: 28 },
