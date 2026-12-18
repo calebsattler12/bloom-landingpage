@@ -39,14 +39,18 @@ the point. End on the result or the next step, not hype.
 
 1. **Outcome first.** Hero: Be the answer AI gives when buyers ask who to
    hire. Supporting frame: turn call data into content; free snapshot first, then the pitch-deck
-   story (problem, gap, why competitors win, three strengths, content
-   pipeline, comparison, pick your pace).
+   story (problem, gap, three strengths, content pipeline, off-site
+   citations, pick your pace). Bloom is a full-service AEO agency: on-site
+   pages and fixes plus the off-site pages AI cites.
 2. **Pain.** AI names your competitors, not you. Usual causes: missing
    buyer-question pages, no industry or comparison pages, few pages indexed,
-   AI crawlers blocked.
-3. **How.** Technical health + performance visibility + interview-backed
-   content. Pipeline: inputs → foundation → briefs → interviews → Slack
-   approval → you publish.
+   AI crawlers blocked, and no presence on the listicles, review sites,
+   directories and threads AI cites.
+3. **How.** Technical health + interview-backed content + off-site
+   citations (find the pages AI cites, get listed, track the pickup) +
+   visibility reporting across ChatGPT, Claude, Gemini, Google AI Overviews
+   and Perplexity. Pipeline: inputs → foundation → briefs → interviews →
+   Slack approval → publish.
 4. **Say agent, not bot.** Prefer concrete work over hiring metaphors on the
    homepage. Do not lead with Mac mini, marketing roster seats, or no-token
    charges.

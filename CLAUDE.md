@@ -67,11 +67,13 @@ no build step, plus Vercel functions for lead forms.
 
 ## Positioning (locked)
 
-**Thesis:** Build and maintain a content library for B2B businesses. AI search
-visibility is a supporting benefit. Call data becomes citeable pages through
-technical health, visibility reporting, and interview-backed content with
-Slack approval. Homepage story still follows the Figma pitch template
-(`Bloom-pitch-template--AI-search-plan`) until the body copy is updated.
+**Thesis:** Bloom is a full-service AEO agency for B2B businesses. On the
+client's site: technical health and interview-backed pages built from call
+data, approved in Slack. Off the site: find the listicles, review sites,
+directories and threads AI cites for buyer questions, and get the client
+listed. Across both: visibility reporting in ChatGPT, Claude, Gemini, Google
+AI Overviews and Perplexity. The Figma pitch template
+(`Bloom-pitch-template--AI-search-plan`) should tell the same story.
 
 **Lead magnet:** Free snapshot (website URL + email; optional competitors).
 No call recordings required for the snapshot.
