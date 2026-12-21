@@ -89,4 +89,90 @@
     });
   }
 
+  var CONSENT_KEY = "bloom_cookie_consent";
+  var banner = null;
+
+  function getConsent() {
+    try {
+      return localStorage.getItem(CONSENT_KEY);
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function setConsent(value) {
+    try {
+      localStorage.setItem(CONSENT_KEY, value);
+    } catch (error) {
+    }
+  }
+
+  function hideBanner() {
+    if (!banner) return;
+    banner.hidden = true;
+    banner.setAttribute("aria-hidden", "true");
+  }
+
+  function showBanner() {
+    if (!banner) buildBanner();
+    if (!banner) return;
+    banner.hidden = false;
+    banner.setAttribute("aria-hidden", "false");
+    var accept = banner.querySelector("[data-cookie-accept]");
+    if (accept) accept.focus();
+  }
+
+  function buildBanner() {
+    if (banner) return;
+    banner = document.createElement("div");
+    banner.className = "cookie-banner";
+    banner.id = "cookie-banner";
+    banner.setAttribute("role", "dialog");
+    banner.setAttribute("aria-modal", "false");
+    banner.setAttribute("aria-labelledby", "cookie-banner-title");
+    banner.setAttribute("aria-describedby", "cookie-banner-desc");
+    banner.hidden = true;
+    banner.innerHTML =
+      '<div class="cookie-banner-inner">' +
+        '<div class="cookie-banner-copy">' +
+          '<p class="cookie-banner-title" id="cookie-banner-title">Cookie preferences</p>' +
+          '<p class="cookie-banner-desc" id="cookie-banner-desc">' +
+            'runbloom.ai uses cookies and similar technologies for analytics, advertising, and website visitor identification. ' +
+            'See our <a href="/privacy/">Privacy Policy</a>.' +
+          "</p>" +
+        "</div>" +
+        '<div class="cookie-banner-actions">' +
+          '<button type="button" class="btn btn-secondary btn-sm" data-cookie-decline>Decline</button>' +
+          '<button type="button" class="btn btn-accent btn-sm" data-cookie-accept>Accept</button>' +
+        "</div>" +
+      "</div>";
+    document.body.appendChild(banner);
+
+    banner.querySelector("[data-cookie-accept]").addEventListener("click", function () {
+      setConsent("accepted");
+      hideBanner();
+    });
+    banner.querySelector("[data-cookie-decline]").addEventListener("click", function () {
+      setConsent("declined");
+      hideBanner();
+    });
+  }
+
+  window.bloomOpenCookiePreferences = function () {
+    showBanner();
+  };
+
+  document.querySelectorAll("[data-cookie-preferences]").forEach(function (el) {
+    el.addEventListener("click", function (event) {
+      event.preventDefault();
+      showBanner();
+    });
+  });
+
+  var existing = getConsent();
+  if (existing !== "accepted" && existing !== "declined") {
+    buildBanner();
+    showBanner();
+  }
+
 })();
