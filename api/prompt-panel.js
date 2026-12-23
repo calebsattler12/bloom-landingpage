@@ -2,6 +2,8 @@ import { sendLeadEmail } from "./_lib/send-lead.js";
 import { attributionFields, cleanField, normalizeUrl, parseBody } from "./_lib/attribution.js";
 import { verifyTurnstile } from "./_lib/turnstile.js";
 
+const DEFAULT_SHEET_COPY_URL =
+  "https://docs.google.com/spreadsheets/d/1TkUwHkqN7XKiq2JSm6f4mwYef0d0YASUdUm7z_Y4RH8/copy";
 const PLACEHOLDER_COPY = "REPLACE_WITH_SHEET_COPY_URL";
 
 function isEmail(value) {
@@ -9,7 +11,9 @@ function isEmail(value) {
 }
 
 function sheetCopyUrl() {
-  return String(process.env.PROMPT_PANEL_SHEET_COPY_URL || "").trim();
+  const fromEnv = String(process.env.PROMPT_PANEL_SHEET_COPY_URL || "").trim();
+  if (fromEnv && fromEnv !== PLACEHOLDER_COPY) return fromEnv;
+  return DEFAULT_SHEET_COPY_URL;
 }
 
 export default async function handler(req, res) {

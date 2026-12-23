@@ -5,5 +5,6 @@
 window.BLOOM_TOOLS = {
   apiBase: "https://bloom-tools-api-preview.calebsattler21.workers.dev",
   turnstileSiteKey: "1x00000000000000000000AA",
-  promptPanelSheetCopyUrl: "REPLACE_WITH_SHEET_COPY_URL",
+  promptPanelSheetCopyUrl:
+    "https://docs.google.com/spreadsheets/d/1TkUwHkqN7XKiq2JSm6f4mwYef0d0YASUdUm7z_Y4RH8/copy",
 };
