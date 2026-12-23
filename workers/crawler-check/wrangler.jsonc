@@ -1,0 +1,76 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "bloom-tools-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-24",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  // Create KV namespaces in the Cloudflare dashboard, then replace both placeholders.
+  "kv_namespaces": [
+    {
+      "binding": "CRAWLER_CACHE",
+      "id": "REPLACE_WITH_KV_ID",
+      "preview_id": "REPLACE_WITH_KV_ID"
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "IP_RATE_LIMITER",
+      "namespace_id": "1001",
+      "simple": { "limit": 10, "period": 60 }
+    },
+    {
+      "name": "DOMAIN_RATE_LIMITER",
+      "namespace_id": "1002",
+      "simple": { "limit": 3, "period": 60 }
+    },
+    {
+      "name": "BYPASS_CACHE_LIMITER",
+      "namespace_id": "1003",
+      "simple": { "limit": 2, "period": 60 }
+    }
+  ],
+  "vars": {
+    "ALLOW_VERCEL_PREVIEW_CORS": "false"
+  },
+  "env": {
+    "preview": {
+      "name": "bloom-tools-api-preview",
+      "vars": {
+        "ALLOW_VERCEL_PREVIEW_CORS": "true",
+        // Cloudflare always-pass Turnstile test secret for preview only.
+        "TURNSTILE_SECRET": "1x0000000000000000000000000000000AA"
+      },
+      "kv_namespaces": [
+        {
+          "binding": "CRAWLER_CACHE",
+          // Preview namespace created for bloom-tools-api-preview.
+          "id": "5c4be213bddd407cb7c9a02fc189925c",
+          "preview_id": "5c4be213bddd407cb7c9a02fc189925c"
+        }
+      ],
+      "ratelimits": [
+        {
+          "name": "IP_RATE_LIMITER",
+          "namespace_id": "1001",
+          "simple": { "limit": 10, "period": 60 }
+        },
+        {
+          "name": "DOMAIN_RATE_LIMITER",
+          "namespace_id": "1002",
+          "simple": { "limit": 3, "period": 60 }
+        },
+        {
+          "name": "BYPASS_CACHE_LIMITER",
+          "namespace_id": "1003",
+          "simple": { "limit": 2, "period": 60 }
+        }
+      ]
+    }
+  }
+}

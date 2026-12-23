@@ -57,8 +57,11 @@
         <li>Want to talk through the gaps? Book a short call with Caleb.</li>
       </ol>
 
+      <div class="precheck-card" data-snapshot-precheck hidden></div>
+      <div data-thanks-turnstile class="thanks-turnstile" aria-hidden="true"></div>
+
       <div class="section-cta">
-        <a class="btn btn-primary" href="https://calendar.app.google/zw5FN51UGRgyidLv7" target="_blank" rel="noopener">Book a call</a>
+        <a class="btn btn-primary" data-book-call-click data-entry-source="snapshot_precheck" href="https://calendar.app.google/zw5FN51UGRgyidLv7" target="_blank" rel="noopener">Book a call</a>
         <a class="btn btn-secondary" href="/">Back to home</a>
       </div>
       <p class="thanks-note">Questions in the meantime? Email <a class="text-link" href="mailto:caleb@runbloom.ai">caleb@runbloom.ai</a>.</p>
@@ -76,8 +79,8 @@
       <div class="foot-links">
         <a href="/">Home</a>
         <a href="/about/">About</a>
-        <a href="/#fractional">For fractional marketing leaders</a>
-        <a href="/case-studies/">Case studies</a>
+        <a href="/tools/ai-crawler-checker/">AI crawler checker</a>
+        <a href="/templates/prompt-panel/">Prompt panel template</a>
         <a href="/privacy/">Privacy</a>
         <a href="/ai-info/">AI info</a>
       </div>
@@ -90,9 +93,13 @@
     <p class="legal-line">© 2026 Bloom AI LLC</p>
   </div>
 </footer>
+<script src="/tools-config.js"></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 <script defer src="/attribution.js"></script>
 <script defer src="/site.js"></script>
 <script defer src="/book-call.js"></script>
+<script defer src="/crawler-client.js"></script>
+<script defer src="/snapshot-form.js"></script>
 <script src="/linkedin-insight.js"></script>
 </body>
 </html>

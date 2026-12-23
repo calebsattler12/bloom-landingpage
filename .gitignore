@@ -7,3 +7,6 @@ scripts/contour-preview*.jpg
 __pycache__/
 *.pyc
 .contour-venv/
+node_modules/
+workers/**/node_modules/
+workers/**/.wrangler/

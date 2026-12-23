@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="apple-touch-icon" href="/logo-mark.png">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MHTDNN3G"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DXC609MWB7"></script>
+<script src="/gtag-init.js"></script>
+<script src="/warm-init.js" async></script>
+<script>!function(key) {if (window.reb2b) return;window.reb2b = {loaded: true};var s = document.createElement("script");s.async = true;s.src = "https://ddwl4m2hdecbv.cloudfront.net/b/" + key + "/" + key + ".js.gz";document.getElementsByTagName("script")[0].parentNode.insertBefore(s, document.getElementsByTagName("script")[0]);}("1N5W0HJD13O5");</script>
+<title>Bloom AI · Free AI Crawler-Access Checker</title>
+<meta name="description" content="Check whether AI search crawlers can read your site: robots.txt, live WAF probes, sitemaps, llms.txt, and homepage schema. Free from Bloom.">
+<link rel="canonical" href="https://www.runbloom.ai/tools/ai-crawler-checker/">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bloom AI">
+<meta property="og:title" content="Bloom AI · Free AI Crawler-Access Checker">
+<meta property="og:description" content="See if AI search crawlers can read your site. Free diagnostic from Bloom, a full-service AEO agency.">
+<meta property="og:url" content="https://www.runbloom.ai/tools/ai-crawler-checker/">
+<meta property="og:image" content="https://www.runbloom.ai/og-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bloom AI · Free AI Crawler-Access Checker">
+<meta name="twitter:description" content="See if AI search crawlers can read your site. Free diagnostic from Bloom.">
+<meta name="twitter:image" content="https://www.runbloom.ai/og-share.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebPage","name":"Free AI Crawler-Access Checker","url":"https://www.runbloom.ai/tools/ai-crawler-checker/","isPartOf":{"@type":"WebSite","name":"Bloom AI","url":"https://www.runbloom.ai/"}},
+{"@type":"Organization","name":"Bloom AI","url":"https://www.runbloom.ai/","email":"caleb@runbloom.ai"},
+{"@type":"Service","name":"AI crawler-access checker","provider":{"@type":"Organization","name":"Bloom AI"},"description":"Free diagnostic that checks whether AI search crawlers can read a website.","url":"https://www.runbloom.ai/tools/ai-crawler-checker/"}
+]}
+</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" href="https://cdn.jsdelivr.net/fontsource/fonts/geist-sans@5.2.5/latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://cdn.jsdelivr.net/fontsource/fonts/geist-sans@5.2.5/latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/brand.css">
+<link rel="stylesheet" href="/site.css">
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MHTDNN3G" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+
+<nav class="top" aria-label="Primary">
+  <a href="/" aria-label="Bloom"><span class="wordmark" translate="no">bloom<span class="light" aria-hidden="true"></span></span></a>
+  <div class="nav-actions">
+    <a class="nav-page" href="https://calendar.app.google/zw5FN51UGRgyidLv7" target="_blank" rel="noopener">Book a call</a>
+    <a class="btn btn-primary btn-sm" href="/snapshot/"><span class="nav-cta-full">Get your free snapshot</span><span class="nav-cta-short">Free snapshot</span></a>
+  </div>
+</nav>
+
+<main id="main">
+  <header class="section tool-hero" style="border:0">
+    <div class="inner tool-inner">
+      <p class="crumb"><a href="/">Home</a> / <a href="/tools/ai-crawler-checker/">Tools</a> / AI Crawler Checker</p>
+      <p class="kicker">Free tool</p>
+      <h1>AI crawler-access checker<span class="on-light" aria-hidden="true"></span></h1>
+      <p class="section-lede">Enter a domain. Bloom checks whether AI search engines, user-triggered fetchers, and training crawlers can read the site, then returns plain-English fixes. This is a free helper from Bloom, a full-service AEO agency.</p>
+
+      <form class="snap-form tool-form" data-crawler-form>
+        <label class="field-wide">
+          <span class="field-label">Domain or URL</span>
+          <input type="text" name="domain" required placeholder="yourcompany.com" autocomplete="url" inputmode="url" spellcheck="false" aria-describedby="crawler-error">
+        </label>
+        <label class="check-field">
+          <input type="checkbox" name="bypass_cache" value="1">
+          <span>Force a fresh check (uses rate limit)</span>
+        </label>
+        <div class="field-wide" data-turnstile></div>
+        <div class="field-submit">
+          <button class="btn btn-primary" type="submit">Check crawler access</button>
+          <div class="form-live" aria-live="polite">
+            <p class="form-error" id="crawler-error" data-crawler-error tabindex="-1" hidden></p>
+          </div>
+        </div>
+      </form>
+      <p class="tool-privacy">We check publicly accessible files (<code>robots.txt</code>, <code>sitemap.xml</code>, <code>llms.txt</code>, and homepage headers) and cache domain results for up to 1 hour. Security verification is powered by Cloudflare Turnstile. See our <a href="https://www.runbloom.ai/privacy/">Privacy Policy</a>.</p>
+    </div>
+  </header>
+
+  <section class="section tool-results-wrap" aria-live="polite">
+    <div class="inner tool-inner">
+      <div data-crawler-results hidden></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <div class="foot-grid">
+      <div>
+        <a href="/" aria-label="Bloom"><span class="wordmark sm" translate="no">bloom<span class="light" aria-hidden="true"></span></span></a>
+        <p style="margin:12px 0 0"><a class="mail" href="mailto:caleb@runbloom.ai">caleb@runbloom.ai</a></p>
+      </div>
+      <div class="foot-links">
+        <a href="/">Home</a>
+        <a href="/knowledge/">Knowledge hub</a>
+        <a href="/tools/ai-crawler-checker/">AI crawler checker</a>
+        <a href="/templates/prompt-panel/">Prompt panel template</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/ai-info/">AI info</a>
+      </div>
+      <div class="foot-links">
+        <a href="/snapshot/">Get your free snapshot</a>
+        <a href="https://calendar.app.google/zw5FN51UGRgyidLv7" target="_blank" rel="noopener">Book a call</a>
+        <a href="https://www.linkedin.com/company/bloom-ai-llc/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <p class="legal-line">© 2026 Bloom AI LLC</p>
+  </div>
+</footer>
+
+<script src="/tools-config.js"></script>
+<script defer src="/attribution.js"></script>
+<script defer src="/site.js"></script>
+<script defer src="/book-call.js"></script>
+<script defer src="/crawler-client.js"></script>
+<script defer src="/crawler-checker.js"></script>
+<script src="/linkedin-insight.js"></script>
+</body>
+</html>
