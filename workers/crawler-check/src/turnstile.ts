@@ -11,12 +11,27 @@ function expectedHostnames(env: Env): Set<string> {
   return set;
 }
 
-function hostnameAllowed(hostname: string, env: Env): boolean {
+export function isPreviewMode(env: Env): boolean {
+  return env.ALLOW_VERCEL_PREVIEW_CORS === "true";
+}
+
+/** Cloudflare always-pass test keys report hostname example.com and metadata.result_with_testing_key. */
+export function isTestingKeyResult(data: {
+  hostname?: string;
+  metadata?: { result_with_testing_key?: boolean };
+}): boolean {
+  if (data.metadata?.result_with_testing_key === true) return true;
+  return String(data.hostname || "").toLowerCase() === "example.com";
+}
+
+export function hostnameAllowed(hostname: string, env: Env): boolean {
   const expected = expectedHostnames(env);
   if (expected.has(hostname)) return true;
-  if (env.ALLOW_VERCEL_PREVIEW_CORS === "true") {
+  if (isPreviewMode(env)) {
     if (/^bloom-landing.*\.vercel\.app$/i.test(hostname)) return true;
     if (/^.+-calebsattler12s-projects\.vercel\.app$/i.test(hostname)) return true;
+    // Preview-only: Cloudflare Turnstile test-key siteverify responses.
+    if (hostname.toLowerCase() === "example.com") return true;
   }
   return false;
 }
@@ -28,7 +43,7 @@ export async function verifyTurnstile(
   const secret = String(env.TURNSTILE_SECRET || "").trim();
   if (!secret) {
     // Fail closed unless explicitly running with preview CORS (local/preview).
-    if (env.ALLOW_VERCEL_PREVIEW_CORS === "true") return { ok: true };
+    if (isPreviewMode(env)) return { ok: true };
     return { ok: false, error: "Verification failed. Please retry." };
   }
 
@@ -54,10 +69,15 @@ export async function verifyTurnstile(
       success?: boolean;
       action?: string;
       hostname?: string;
+      metadata?: { result_with_testing_key?: boolean };
     };
     if (!data?.success) return { ok: false, error: "Verification failed. Please retry." };
     if (data.action && data.action !== opts.action) {
       return { ok: false, error: "Verification failed. Please retry." };
+    }
+    // Preview only: accept Cloudflare test-key siteverify payloads (hostname example.com).
+    if (isPreviewMode(env) && isTestingKeyResult(data)) {
+      return { ok: true };
     }
     if (data.hostname && !hostnameAllowed(String(data.hostname), env)) {
       return { ok: false, error: "Verification failed. Please retry." };

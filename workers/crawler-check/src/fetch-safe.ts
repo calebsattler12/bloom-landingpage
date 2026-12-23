@@ -27,7 +27,7 @@ export async function readCapped(response: Response, maxBytes: number): Promise<
     merged.set(c, offset);
     offset += c.byteLength;
   }
-  return new TextDecoder("utf-8", { fatal: false }).decode(merged);
+  return new TextDecoder("utf-8").decode(merged);
 }
 
 export interface SafeFetchResult {

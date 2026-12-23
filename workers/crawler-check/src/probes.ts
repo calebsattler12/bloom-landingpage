@@ -11,6 +11,8 @@ export function classifyProbe(opts: {
   status: number;
   headers: Headers;
   body: string;
+  /** Actual response body length; use when body text was truncated for inspection. */
+  bodyBytes?: number;
   baselineStatus?: number;
   baselineBytes?: number;
 }): ProbeClassification {
@@ -18,6 +20,7 @@ export function classifyProbe(opts: {
   const cfMitigated = (opts.headers.get("cf-mitigated") || "").toLowerCase();
   const crawlerPrice = opts.headers.get("crawler-price") || undefined;
   const body = opts.body || "";
+  const bodyBytes = opts.bodyBytes ?? body.length;
   const lower = body.toLowerCase();
 
   if (
@@ -82,14 +85,14 @@ export function classifyProbe(opts: {
     return { verdict: "blocked_waf", detail: `HTTP ${opts.status}` };
   }
 
-  // Soft block / cloaking vs baseline Chrome fetch
+  // Soft block / cloaking vs baseline Chrome fetch (compare real byte length, not discarded text).
   const titleMatch = body.match(/<title[^>]*>([^<]*)<\/title>/i);
   const title = (titleMatch?.[1] || "").trim();
   if (
     opts.baselineStatus === 200 &&
     (opts.baselineBytes || 0) > 5000 &&
     opts.status === 200 &&
-    (body.length < 1000 ||
+    (bodyBytes < 1000 ||
       /^(Access Denied|Just a moment|Robot Check)/i.test(title))
   ) {
     return {

@@ -49,8 +49,9 @@
       "kv_namespaces": [
         {
           "binding": "CRAWLER_CACHE",
-          "id": "REPLACE_WITH_KV_ID",
-          "preview_id": "REPLACE_WITH_KV_ID"
+          // Preview namespace created for bloom-tools-api-preview.
+          "id": "5c4be213bddd407cb7c9a02fc189925c",
+          "preview_id": "5c4be213bddd407cb7c9a02fc189925c"
         }
       ],
       "ratelimits": [

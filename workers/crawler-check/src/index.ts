@@ -35,10 +35,8 @@ export default {
       });
     }
 
-    const ip =
-      request.headers.get("CF-Connecting-IP") ||
-      request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-      "unknown";
+    // Prefer Cloudflare's edge IP only; never trust client-supplied x-forwarded-for.
+    const ip = request.headers.get("CF-Connecting-IP") || "unknown";
 
     try {
       const ipLimit = await env.IP_RATE_LIMITER.limit({ key: ip });

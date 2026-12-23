@@ -266,16 +266,12 @@ export async function runCrawlerCheck(
         },
         fetchImpl
       );
-      const needBody =
-        res.response.status < 200 ||
-        res.response.status >= 300 ||
-        res.response.status === 402 ||
-        res.body.length < 2000;
-      const body = needBody ? res.body : "";
+      // Pass real bodyBytes even if body text is truncated for signature matching.
       const classified = classifyProbe({
         status: res.response.status,
         headers: res.response.headers,
-        body,
+        body: res.body,
+        bodyBytes: res.body.length,
         baselineStatus: homeStatus,
         baselineBytes: homeBytes,
       });

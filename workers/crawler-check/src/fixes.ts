@@ -87,6 +87,26 @@ Sitemap: https://www.example.com/sitemap.xml`,
     });
   }
 
+  const needsGenericWafFix =
+    !fixes.some((f) => f.id === "cloudflare_waf") &&
+    input.crawlers.some(
+      (c) =>
+        c.liveProbe.verdict === "blocked_waf" ||
+        c.liveProbe.verdict === "rate_limited"
+    );
+  if (needsGenericWafFix) {
+    fixes.push({
+      id: "waf_bot_protection",
+      title: "Allow AI crawlers through your WAF or bot protection",
+      summary:
+        "Live probes were blocked or challenged by bot protection. Create allow/skip rules for official AI crawler User-Agents and published IP ranges, then retest. If your WAF only allows official IPs, this checker can show blocked while real crawlers still pass.",
+      body: `1. Identify the WAF or bot product returning the block (Cloudflare, Vercel, AWS WAF, DataDome, Imperva, or similar).
+2. Add a Skip or Allow rule for the AI search crawler User-Agents and their official IP lists.
+3. Place that rule above challenge and block rules.
+4. Retest with this checker and confirm from official crawler IP docs when results disagree.`,
+    });
+  }
+
   const pay = input.crawlers.find((c) => c.liveProbe.verdict === "pay_per_crawl");
   if (pay) {
     fixes.push({
