@@ -19,20 +19,20 @@ function env(partial: Partial<Env> = {}): Env {
 }
 
 describe("preview Turnstile test-key acceptance", () => {
-  it("treats example.com and result_with_testing_key as testing-key results", () => {
-    expect(isTestingKeyResult({ hostname: "example.com" })).toBe(true);
+  it("requires metadata.result_with_testing_key; hostname example.com alone is not enough", () => {
+    expect(isTestingKeyResult({ hostname: "example.com" })).toBe(false);
     expect(
-      isTestingKeyResult({ metadata: { result_with_testing_key: true }, hostname: "evil.com" })
+      isTestingKeyResult({ metadata: { result_with_testing_key: true }, hostname: "example.com" })
     ).toBe(true);
     expect(isTestingKeyResult({ hostname: "www.runbloom.ai" })).toBe(false);
   });
 
-  it("allows example.com only in preview mode", () => {
-    expect(hostnameAllowed("example.com", env({ ALLOW_VERCEL_PREVIEW_CORS: "true" }))).toBe(true);
-    expect(hostnameAllowed("example.com", env({ ALLOW_VERCEL_PREVIEW_CORS: "false" }))).toBe(false);
+  it("does not allow example.com via hostname allowlist", () => {
+    expect(hostnameAllowed("example.com", env({ ALLOW_VERCEL_PREVIEW_CORS: "true" }))).toBe(false);
+    expect(hostnameAllowed("www.runbloom.ai", env())).toBe(true);
   });
 
-  it("accepts Cloudflare test-key siteverify in preview", async () => {
+  it("accepts Cloudflare test-key siteverify in preview when the flag is set", async () => {
     const fetchImpl: typeof fetch = async () =>
       new Response(
         JSON.stringify({
@@ -52,7 +52,26 @@ describe("preview Turnstile test-key acceptance", () => {
     expect(result.ok).toBe(true);
   });
 
-  it("rejects example.com hostname in production even when success is true", async () => {
+  it("rejects example.com in preview when the testing-key flag is missing", async () => {
+    const fetchImpl: typeof fetch = async () =>
+      new Response(
+        JSON.stringify({
+          success: true,
+          action: "crawler-check",
+          hostname: "example.com",
+        }),
+        { status: 200 }
+      );
+
+    const result = await verifyTurnstile(env(), {
+      token: "xxxx",
+      action: "crawler-check",
+      fetchImpl,
+    });
+    expect(result.ok).toBe(false);
+  });
+
+  it("rejects testing-key results in production", async () => {
     const fetchImpl: typeof fetch = async () =>
       new Response(
         JSON.stringify({

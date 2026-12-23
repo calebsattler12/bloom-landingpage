@@ -26,6 +26,20 @@
 
   track("lead_magnet_view", { template_id: "prompt_panel" });
 
+  // Same honeypot pattern as snapshot / book-call forms (bots fill "company").
+  function ensureCompanyHoneypot() {
+    if (form.querySelector('[name="company"]')) return;
+    var label = document.createElement("label");
+    label.className = "hp";
+    label.setAttribute("aria-hidden", "true");
+    label.innerHTML =
+      '<span>Company</span><input type="text" name="company" tabindex="-1" autocomplete="off">';
+    var turnstile = form.querySelector("[data-turnstile]");
+    if (turnstile) form.insertBefore(label, turnstile);
+    else form.appendChild(label);
+  }
+  ensureCompanyHoneypot();
+
   function ensureTurnstile() {
     if (!turnstileMount || !cfg.turnstileSiteKey) return Promise.resolve(null);
     if (widgetId != null) return Promise.resolve(widgetId);

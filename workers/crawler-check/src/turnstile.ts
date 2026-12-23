@@ -15,13 +15,12 @@ export function isPreviewMode(env: Env): boolean {
   return env.ALLOW_VERCEL_PREVIEW_CORS === "true";
 }
 
-/** Cloudflare always-pass test keys report hostname example.com and metadata.result_with_testing_key. */
+/** Cloudflare always-pass test keys set metadata.result_with_testing_key (preview only). */
 export function isTestingKeyResult(data: {
   hostname?: string;
   metadata?: { result_with_testing_key?: boolean };
 }): boolean {
-  if (data.metadata?.result_with_testing_key === true) return true;
-  return String(data.hostname || "").toLowerCase() === "example.com";
+  return data.metadata?.result_with_testing_key === true;
 }
 
 export function hostnameAllowed(hostname: string, env: Env): boolean {
@@ -30,8 +29,6 @@ export function hostnameAllowed(hostname: string, env: Env): boolean {
   if (isPreviewMode(env)) {
     if (/^bloom-landing.*\.vercel\.app$/i.test(hostname)) return true;
     if (/^.+-calebsattler12s-projects\.vercel\.app$/i.test(hostname)) return true;
-    // Preview-only: Cloudflare Turnstile test-key siteverify responses.
-    if (hostname.toLowerCase() === "example.com") return true;
   }
   return false;
 }
@@ -75,7 +72,7 @@ export async function verifyTurnstile(
     if (data.action && data.action !== opts.action) {
       return { ok: false, error: "Verification failed. Please retry." };
     }
-    // Preview only: accept Cloudflare test-key siteverify payloads (hostname example.com).
+    // Preview only: accept Cloudflare test-key siteverify when the testing-key flag is set.
     if (isPreviewMode(env) && isTestingKeyResult(data)) {
       return { ok: true };
     }
