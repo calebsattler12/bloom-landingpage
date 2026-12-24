@@ -65,7 +65,7 @@ the point. End on the result or the next step, not hype.
 Public retainers on the homepage (keep in sync everywhere prices appear):
 
 - Starter: $2,485/mo · question-based articles · playbooks · comparison pages · AI information page · case studies
-- Growth: $4,950/mo · everything in Starter, plus · 2x Starter's volume · lead magnets · off-site listicle ranking
+- Growth: $4,950/mo · everything in Starter, plus · 2x Starter's volume · lead magnets · visitor identification · off-site listicle ranking
 - Scale: $9,885/mo · everything in Growth, plus · unlimited content volume · LinkedIn posts · G2 review management · X and Reddit footprint management · YouTube explainer videos · other custom agents
 
 No implementation fee. Prefer Book a Call alongside the price list.
