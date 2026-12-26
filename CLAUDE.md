@@ -75,6 +75,10 @@ listed. Across both: visibility reporting in ChatGPT, Claude, Gemini, Google
 AI Overviews and Perplexity. The Figma pitch template
 (`Bloom-pitch-template--AI-search-plan`) should tell the same story.
 
+**Audience (Dec 26, 2026):** fractional leadership and consulting firms of
+about 11 to 50 people, and the fractional marketing leaders who run their
+marketing. The homepage, `/ai-info/` and `llms.txt` say this; keep them in step.
+
 **Lead magnet:** Free snapshot (website URL + email; optional competitors).
 No call recordings required for the snapshot.
 
