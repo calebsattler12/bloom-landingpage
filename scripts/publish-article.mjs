@@ -352,7 +352,6 @@ ${toc.map((t) => `      <li><a href="#${t.id}">${esc(t.text)}</a></li>`).join("\
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-DXC609MWB7"></script>
 <script src="/gtag-init.js"></script>
 <script src="/warm-init.js" async></script>
-<script>!function(key) {if (window.reb2b) return;window.reb2b = {loaded: true};var s = document.createElement("script");s.async = true;s.src = "https://ddwl4m2hdecbv.cloudfront.net/b/" + key + "/" + key + ".js.gz";document.getElementsByTagName("script")[0].parentNode.insertBefore(s, document.getElementsByTagName("script")[0]);}("1N5W0HJD13O5");</script>
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${url}">
