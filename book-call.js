@@ -225,6 +225,34 @@
     return href.indexOf("calendar.app.google/") !== -1;
   }
 
+  // Lets the visitor survey open this form with answers already filled in.
+  window.BloomBookCall = {
+    open: function (prefill) {
+      openModal(null);
+      var form = modal.querySelector("[data-book-call-form]");
+      prefill = prefill || {};
+      if (prefill.role) {
+        var role = form.querySelector('[name="role"]');
+        if (role && !role.value) role.value = prefill.role;
+      }
+      if (prefill.heard_about) {
+        var select = form.querySelector('[name="heard_about"]');
+        if (select && !select.value) {
+          select.value = prefill.heard_about;
+          if (prefill.heard_about === "Other" && prefill.heard_about_other) {
+            var other = form.querySelector('[name="heard_about_other"]');
+            if (other) other.value = prefill.heard_about_other;
+          }
+          if (window.BloomAttribution) window.BloomAttribution.bindHeardAbout(form);
+          if (prefill.heard_about === "Other" && prefill.heard_about_other) {
+            var other2 = form.querySelector('[name="heard_about_other"]');
+            if (other2) other2.value = prefill.heard_about_other;
+          }
+        }
+      }
+    },
+  };
+
   document.addEventListener("click", function (event) {
     var anchor = event.target.closest ? event.target.closest("a") : null;
     if (!isBookLink(anchor)) return;
