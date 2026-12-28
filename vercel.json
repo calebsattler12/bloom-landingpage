@@ -83,6 +83,8 @@
     { "source": "/CLAUDE.md", "destination": "/404.html", "permanent": true },
     { "source": "/TODOS.md", "destination": "/404.html", "permanent": true },
     { "source": "/SEO-NOTES.md", "destination": "/404.html", "permanent": true },
-    { "source": "/README.md", "destination": "/404.html", "permanent": true }
+    { "source": "/README.md", "destination": "/404.html", "permanent": true },
+    { "source": "/knowledge/board-publish-test", "destination": "/knowledge/board-publish-test/", "permanent": true },
+    { "source": "/knowledge/board-publish-test/index.html", "destination": "/knowledge/board-publish-test/", "permanent": true }
   ]
 }
