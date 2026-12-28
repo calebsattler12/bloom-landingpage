@@ -53,6 +53,20 @@ no build step, plus Vercel functions for lead forms.
 - **Agent habit:** after finishing site edits, commit and push `main` without
   asking (see `.cursor/rules/auto-deploy-main.mdc`), unless the user says hold.
 
+## Pages published from the content board
+
+- Approving a piece on Bloom's content board (client-content-stack, Bloom client)
+  sends a `repository_dispatch` here. `.github/workflows/publish-from-board.yml`
+  runs `scripts/publish-article.mjs`, rebuilds the sitemap and pushes to `main`.
+- It writes `knowledge/<slug>/index.html`, a card in the Knowledge hub (Guides, or
+  Comparisons for comparison pages), the two trailing-slash redirects in
+  `vercel.json`, and a line in `llms.txt`.
+- Board pages carry `<meta name="bloom-board-id">`. The script never changes or
+  removes a page without it, so hand-written articles are safe. Edit a board page
+  by hand only if you also remove that tag (then the board can't touch it again).
+- Taking a piece down from the board removes all of the above and adds a temporary
+  redirect from the old URL to `/knowledge/`.
+
 ## Brand
 
 - **Palette:** black/white first (ink `#0B0B0F`, white `#FFFFFF`, soft `#F4F5F8`, mist `#E4E7EE`, slate `#5E6272`); Bloom Blue `#3355FF` is accent only (links, marks, highlights). Glow edge `#FFB8E6` / halo `#A591FF` on the wordmark light.
