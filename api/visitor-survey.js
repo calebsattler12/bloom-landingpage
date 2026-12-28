@@ -26,6 +26,22 @@ const SHORT_SEGMENT = {
   other: "not a fit",
 };
 
+const ICP_SEGMENTS = new Set(["fractional_firm", "b2b_saas", "implementation_partner"]);
+
+const OUTCOMES = new Set(["book_call", "continue", "closed", "left_mid_survey"]);
+
+const CLOSE_REASONS = new Set([
+  "close_button",
+  "backdrop",
+  "escape",
+  "continue",
+  "book_call",
+  "skip_heard",
+  "skip_segment",
+]);
+
+const LAST_STEPS = new Set(["heard", "ai", "segment", "offer", "thanks"]);
+
 function parseBody(req) {
   if (req.body && typeof req.body === "object") return req.body;
   if (typeof req.body === "string") {
@@ -52,6 +68,17 @@ function heardAbout(value) {
   return "";
 }
 
+function allowed(value, set, max) {
+  const v = clean(value, max);
+  return set.has(v) ? v : "";
+}
+
+function icpFromSegment(segmentKey) {
+  if (ICP_SEGMENTS.has(segmentKey)) return "yes";
+  if (segmentKey === "other") return "no";
+  return "unknown";
+}
+
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
@@ -67,6 +94,9 @@ export default async function handler(req, res) {
   const question = clean(body.ai_question, 500);
   const bookCall = body.book_call_clicked === true;
   const isTest = body.test === true;
+  const outcome = allowed(body.outcome, OUTCOMES, 40);
+  const closeReason = allowed(body.close_reason, CLOSE_REASONS, 40);
+  const lastStep = allowed(body.last_step, LAST_STEPS, 40);
 
   if (!heard && !segmentKey) return res.status(204).end();
 
@@ -84,6 +114,10 @@ export default async function handler(req, res) {
         { label: "AI question", value: question || (heard === "ChatGPT / AI assistant" ? "(not given)" : "n/a") },
         { label: "Who they are", value: segmentKey ? SEGMENTS[segmentKey] : "(skipped)" },
         { label: "Clicked Book a call", value: bookCall ? "yes (the book-a-call form follows if they finish it)" : "no" },
+        { label: "ICP", value: icpFromSegment(segmentKey) },
+        { label: "Outcome", value: outcome || "(none)" },
+        { label: "Close reason", value: closeReason || "(none)" },
+        { label: "Last step", value: lastStep || "(none)" },
         { label: "Page", value: clean(body.page, 300) || "(none)" },
         { label: "Seconds in survey", value: clean(body.seconds_open, 10) || "(none)" },
         { label: "utm_source", value: clean(body.utm_source, 120) || "(none)" },

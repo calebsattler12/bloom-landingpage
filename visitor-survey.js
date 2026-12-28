@@ -168,6 +168,8 @@
     segment: "",
     book_call_clicked: false,
     last_step: "",
+    close_reason: "",
+    outcome: "",
   };
   var sent = false;
   var openedAt = 0;
@@ -304,7 +306,10 @@
     if (skip) skip.addEventListener("click", function () { close("skip_" + step); });
 
     body.querySelectorAll("[data-vs-continue]").forEach(function (btn) {
-      btn.addEventListener("click", function () { close("continue"); });
+      btn.addEventListener("click", function () {
+        track("survey_continue", { visitor_segment: state.segment, survey_last_step: state.last_step });
+        close("continue");
+      });
     });
 
     if (step === "heard") {
@@ -371,10 +376,13 @@
           state.segment = btn.getAttribute("data-vs-segment");
           var info = segmentInfo();
           track("survey_answer", { survey_step: "segment", visitor_segment: state.segment });
+          track("survey_icp", {
+            icp: info && info.fit ? "yes" : "no",
+            visitor_segment: state.segment,
+          });
           if (info && info.fit) {
             render("offer");
           } else {
-            send();
             render("thanks");
           }
         });
@@ -459,6 +467,10 @@
 
   function close(reason) {
     if (!root || root.hidden) return;
+    state.close_reason = reason;
+    if (reason === "book_call") state.outcome = "book_call";
+    else if (reason === "continue") state.outcome = "continue";
+    else state.outcome = "closed";
     send();
     if (!forced) writeFlag(state.segment ? "done" : "dismissed");
     track("survey_closed", { survey_last_step: state.last_step, survey_close_reason: reason });
@@ -490,6 +502,9 @@
       ai_question: state.ai_question,
       segment: state.segment,
       book_call_clicked: state.book_call_clicked,
+      close_reason: state.close_reason,
+      last_step: state.last_step,
+      outcome: state.outcome,
       page: location.pathname,
       seconds_open: Math.round((Date.now() - openedAt) / 1000),
       test: forced,
@@ -522,6 +537,7 @@
   window.addEventListener("pagehide", function () {
     if (root && !root.hidden) {
       // Book-call clicks are recorded before close; here we only flush partial answers.
+      if (!state.outcome) state.outcome = "left_mid_survey";
       send();
     }
   });
