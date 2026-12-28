@@ -1,0 +1,85 @@
+# Publishes (or takes down) a Knowledge hub article sent by Bloom's content board.
+#
+# The board's worker sends a repository_dispatch (event type publish-article or
+# unpublish-article) when Caleb approves a Bloom piece. This job renders the page
+# with scripts/publish-article.mjs, rebuilds sitemap.xml, and pushes to main, which
+# Vercel deploys like any other commit. Only board pages (marked with
+# <meta name="bloom-board-id">) can be changed or removed this way.
+#
+# Undo: take the piece down from the board, or revert the commit, or use Vercel's
+# instant rollback.
+name: Publish from content board
+
+on:
+  repository_dispatch:
+    types: [publish-article, unpublish-article]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-from-board
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Pick the branch
+        id: target
+        env:
+          BRANCH: ${{ github.event.client_payload.branch }}
+        run: |
+          branch="${BRANCH:-main}"
+          if ! printf '%s' "$branch" | grep -Eq '^[A-Za-z0-9._/-]{1,80}$'; then
+            echo "Bad branch name" >&2
+            exit 1
+          fi
+          echo "branch=$branch" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.target.outputs.branch }}
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Write the payload to a file
+        env:
+          PAYLOAD: ${{ toJSON(github.event.client_payload) }}
+          EVENT: ${{ github.event.action }}
+        run: |
+          if [ "$EVENT" = "unpublish-article" ]; then action=unpublish; else action=publish; fi
+          printf '%s' "$PAYLOAD" | jq --arg a "$action" '.action = $a' > "$RUNNER_TEMP/payload.json"
+
+      - name: Render the page
+        run: node scripts/publish-article.mjs "$RUNNER_TEMP/payload.json"
+
+      - name: Rebuild the sitemap
+        run: npm run generate:sitemap
+
+      - name: Commit and push
+        env:
+          BRANCH: ${{ steps.target.outputs.branch }}
+          ACTION: ${{ github.event.action }}
+          SLUG: ${{ github.event.client_payload.slug }}
+          BOARD_ID: ${{ github.event.client_payload.board_id }}
+        run: |
+          git config user.name "Bloom content board"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A knowledge vercel.json llms.txt sitemap.xml
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          if [ "$ACTION" = "unpublish-article" ]; then verb="Take down"; else verb="Publish"; fi
+          git commit -m "$verb /knowledge/$SLUG/ from the content board" -m "Board card: $BOARD_ID"
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:$BRANCH"; then exit 0; fi
+            git pull --rebase origin "$BRANCH"
+          done
+          echo "Could not push after 3 tries" >&2
+          exit 1
