@@ -29,10 +29,14 @@
 
     { "source": "/gsc", "destination": "/", "permanent": true },
     { "source": "/gsc/", "destination": "/", "permanent": true },
+    { "source": "/gsc.html", "destination": "/", "permanent": true },
     { "source": "/gsc/:path*", "destination": "/", "permanent": true },
     { "source": "/ga4", "destination": "/", "permanent": true },
     { "source": "/ga4/", "destination": "/", "permanent": true },
+    { "source": "/ga4.html", "destination": "/", "permanent": true },
     { "source": "/ga4/:path*", "destination": "/", "permanent": true },
+    { "source": "/font-lab", "destination": "/", "permanent": true },
+    { "source": "/font-lab/", "destination": "/", "permanent": true },
 
     { "source": "/blog/b2b-content-library", "destination": "/knowledge/b2b-content-library/", "permanent": true },
     { "source": "/blog/b2b-content-library/", "destination": "/knowledge/b2b-content-library/", "permanent": true },
@@ -87,14 +91,10 @@
     { "source": "/thanks/index.html", "destination": "/thanks/", "permanent": true },
     { "source": "/case-studies", "destination": "/case-studies/", "permanent": true },
     { "source": "/case-studies/index.html", "destination": "/case-studies/", "permanent": true },
-    { "source": "/resources", "destination": "/resources/", "permanent": true },
-    { "source": "/resources/index.html", "destination": "/resources/", "permanent": true },
-    { "source": "/resources/are-keywords-still-important-to-improve-my-websites-seo", "destination": "/resources/are-keywords-still-important-to-improve-my-websites-seo/", "permanent": true },
-    { "source": "/resources/are-keywords-still-important-to-improve-my-websites-seo/index.html", "destination": "/resources/are-keywords-still-important-to-improve-my-websites-seo/", "permanent": true },
-    { "source": "/resources/how-many-pages-does-a-20-person-b2b-company-need-to-show-up-in-ai-search", "destination": "/resources/how-many-pages-does-a-20-person-b2b-company-need-to-show-up-in-ai-search/", "permanent": true },
-    { "source": "/resources/how-many-pages-does-a-20-person-b2b-company-need-to-show-up-in-ai-search/index.html", "destination": "/resources/how-many-pages-does-a-20-person-b2b-company-need-to-show-up-in-ai-search/", "permanent": true },
-    { "source": "/resources/what-is-zero-click-search", "destination": "/resources/what-is-zero-click-search/", "permanent": true },
-    { "source": "/resources/what-is-zero-click-search/index.html", "destination": "/resources/what-is-zero-click-search/", "permanent": true },
+    { "source": "/resources", "destination": "/knowledge/", "permanent": true },
+    { "source": "/resources/", "destination": "/knowledge/", "permanent": true },
+    { "source": "/resources/index.html", "destination": "/knowledge/", "permanent": true },
+    { "source": "/resources/:path*", "destination": "/knowledge/", "permanent": true },
 
     { "source": "/brand-voice.md", "destination": "/404.html", "permanent": true },
     { "source": "/linkedin-content.md", "destination": "/404.html", "permanent": true },
@@ -102,5 +102,67 @@
     { "source": "/TODOS.md", "destination": "/404.html", "permanent": true },
     { "source": "/SEO-NOTES.md", "destination": "/404.html", "permanent": true },
     { "source": "/README.md", "destination": "/404.html", "permanent": true }
+  ],
+  "headers": [
+    {
+      "source": "/pitch-deck.html",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/pitch-deck",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/events-partnerships-example.html",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/events-partnerships-example",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/get-started.html",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/get-started",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/blue-variation",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/blue-variation/",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/blue-variation/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/preview",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/preview/",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/preview/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/gsc",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/gsc/",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/gsc/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    }
   ]
 }
