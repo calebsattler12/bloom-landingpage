@@ -46,11 +46,14 @@ the point. End on the result or the next step, not hype.
    buyer-question pages, no industry or comparison pages, few pages indexed,
    AI crawlers blocked, and no presence on the listicles, review sites,
    directories and threads AI cites.
-3. **How.** Technical health + interview-backed content + off-site
-   citations (find the pages AI cites, get listed, track the pickup) +
+3. **How.** Technical health + pages built from the client's own source
+   material, such as sales-call questions, brand voice and GTM info +
+   off-site citations (find the pages AI cites, get listed, track the pickup) +
    visibility reporting across ChatGPT, Claude, Gemini, Google AI Overviews
-   and Perplexity. Pipeline: inputs → foundation → briefs → interviews →
-   Slack approval → publish.
+   and Perplexity. Pipeline: inputs → foundation → briefs → client board
+   review → publish. Clients work with Bloom through a custom client board
+   built by Bloom, where they review drafts and always see what's being done
+   and what's working or not.
 4. **Say agent, not bot.** Prefer concrete work over hiring metaphors on the
    homepage. Do not lead with Mac mini, marketing roster seats, or no-token
    charges.

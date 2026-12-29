@@ -21,7 +21,7 @@ Your agentic team of marketing employees.
 
 Always on.
 On a Mac mini you own.
-Talk to the Orchestrator in Slack.
+Talk to Bloom.
 A human from Bloom stays on the loop.
 
 If that problem is yours:
@@ -51,7 +51,7 @@ A Claude tab goes quiet the day the champion gets busy.
 
 Bloom stands employees up on a Mac mini you own.
 A human watches what shipped.
-Day to day you talk to the Orchestrator in Slack.
+Day to day you talk to Bloom.
 
 Kickoff is the start of the team.
 
@@ -64,7 +64,7 @@ https://calendar.app.google/zw5FN51UGRgyidLv7
 
 One marketing team.
 
-Orchestrator in Slack. Outlines which agents come next.
+Bloom outlines which agents come next.
 Customer Intelligence Director.
 SEO Director.
 Content Director.
@@ -85,7 +85,7 @@ Every new client gets a 90-day roadmap.
 
 Hardware you own.
 Intelligence on the vault.
-A Slack lead you can talk to.
+A Bloom lead you can talk to.
 Then the seats your situation needs.
 
 Look at an example plan. Then we talk about your office.
@@ -100,7 +100,7 @@ https://calendar.app.google/zw5FN51UGRgyidLv7
 Always-on employees with jobs.
 
 Intelligence that owns who buys.
-An Orchestrator you talk to in Slack. That seat outlines which agents come next.
+Bloom outlines which agents come next.
 SEO, content, demand, deals, and the rest of marketing filled from the work in front of you.
 
 Approval before anything client-facing goes live.
@@ -115,7 +115,7 @@ Hire the team. Keep them on.
 No contract. The employees stay on. Bloom keeps building.
 
 No new dashboards. No new apps.
-Talk to the Orchestrator in Slack the way you would any other employee.
+Talk to Bloom the way you would any other employee.
 
 Weekly digest so you can see what shipped.
 Bloom adds seats onto the team you already run.

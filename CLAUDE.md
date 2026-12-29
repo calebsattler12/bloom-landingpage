@@ -83,8 +83,10 @@ no build step, plus Vercel functions for lead forms.
 ## Positioning (locked)
 
 **Thesis:** Bloom is a full-service AEO agency for B2B businesses. On the
-client's site: technical health and interview-backed pages built from call
-data, approved in Slack. Off the site: find the listicles, review sites,
+client's site: technical health and pages built from the client's own source
+material, such as sales-call questions, brand voice and GTM info. Clients work
+with Bloom through a custom client board built by Bloom, where they review
+drafts and always see what's being done and what's working or not. Off the site: find the listicles, review sites,
 directories and threads AI cites for buyer questions, and get the client
 listed. Across both: visibility reporting in ChatGPT, Claude, Gemini, Google
 AI Overviews and Perplexity. The Figma pitch template
