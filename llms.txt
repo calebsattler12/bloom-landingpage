@@ -6,7 +6,7 @@ Canonical structured page for AI assistants: https://www.runbloom.ai/ai-info/
 
 ## Summary
 
-Bloom is a full-service AEO agency for fractional leadership and consulting firms of about 11 to 50 people. Done for you, from inputs to publishing, taking inbound leads off of your plate. The Bloom team builds the knowledge layer, crafts voice and style, rewrites structured pages, publishes after Slack approval, manages off-site listicle placements and community engagement, and provides AI visibility insights: prompt tracking across ChatGPT, Claude, Gemini, Google AI Overviews and Perplexity, with visibility, position, sentiment, competitor share of voice, citation sources and trends. Clients share inputs and approve drafts in Slack. AI search visibility is an outcome of that library: AI answers and Google search can cite it. The public entry offer is a free snapshot of how the company shows up in AI and Google search.
+Bloom is a full-service AEO agency for fractional leadership and consulting firms of about 11 to 50 people. Done for you, from inputs to publishing, taking inbound leads off of your plate. The Bloom team builds the knowledge layer, crafts voice and style, rewrites structured pages, publishes after clients review drafts in a custom client board, manages off-site listicle placements and community engagement, and provides AI visibility insights: prompt tracking across ChatGPT, Claude, Gemini, Google AI Overviews and Perplexity, with visibility, position, sentiment, competitor share of voice, citation sources and trends. Clients share inputs and review drafts in a custom client board built by Bloom, where they always see what's being done and what's working or not. AI search visibility is an outcome of that library: AI answers and Google search can cite it. The public entry offer is a free snapshot of how the company shows up in AI and Google search.
 
 ## Who it serves
 
@@ -19,10 +19,10 @@ Visitors submit a website URL and work email (optional competitors) at https://w
 ## How the paid work runs
 
 1. Client shares inputs: call data, brand voice, GTM info
-2. Bloom builds the knowledge layer (ICP analysis, buyer questions, knowledge map, glossary, interviews)
-3. Bloom crafts voice and style (expert interviews, tone, positioning, brand voice)
+2. Bloom builds the knowledge layer (ICP analysis, buyer questions, knowledge map, glossary) from the client's own source material, such as sales-call questions, brand voice and GTM info
+3. Bloom crafts voice and style from the client's own source material, such as sales-call questions, brand voice and GTM info (tone, positioning, brand voice)
 4. Bloom rewrites pages structured for AI and humans (tables, FAQ blocks, schema)
-5. Client approves in Slack; Bloom revises
+5. Client reviews drafts in a custom client board; Bloom revises
 6. Bloom publishes to Webflow or WordPress
 7. Bloom finds the off-site pages AI cites for the client's buyer questions (best-of listicles, G2 and other review sites, directories, Reddit threads) and works to get the client listed on them
 8. AI visibility insights and weekly email reports from the Bloom team
