@@ -427,7 +427,7 @@
   function focusFirst(step) {
     var target;
     if (step === "ai") target = root.querySelector("[data-vs-question]");
-    else target = root.querySelector(".vs-option, [data-vs-book], [data-vs-continue]");
+    else target = root.querySelector(".vs-option, [data-vs-snapshot], [data-vs-continue]");
     if (target) target.focus({ preventScroll: true });
     else if (card) card.focus({ preventScroll: true });
   }
