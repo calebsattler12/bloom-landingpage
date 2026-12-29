@@ -95,6 +95,7 @@
     { "source": "/resources/", "destination": "/knowledge/", "permanent": true },
     { "source": "/resources/index.html", "destination": "/knowledge/", "permanent": true },
     { "source": "/resources/:path*", "destination": "/knowledge/", "permanent": true },
+    { "source": "/resources/:path*/", "destination": "/knowledge/", "permanent": true },
 
     { "source": "/brand-voice.md", "destination": "/404.html", "permanent": true },
     { "source": "/linkedin-content.md", "destination": "/404.html", "permanent": true },
