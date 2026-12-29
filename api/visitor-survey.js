@@ -28,13 +28,14 @@ const SHORT_SEGMENT = {
 
 const ICP_SEGMENTS = new Set(["fractional_firm", "b2b_saas", "implementation_partner"]);
 
-const OUTCOMES = new Set(["book_call", "continue", "closed", "left_mid_survey"]);
+const OUTCOMES = new Set(["snapshot", "book_call", "continue", "closed", "left_mid_survey"]);
 
 const CLOSE_REASONS = new Set([
   "close_button",
   "backdrop",
   "escape",
   "continue",
+  "snapshot",
   "book_call",
   "skip_heard",
   "skip_segment",
@@ -92,6 +93,7 @@ export default async function handler(req, res) {
   const segmentKey = Object.prototype.hasOwnProperty.call(SEGMENTS, body.segment) ? body.segment : "";
   const assistant = ASSISTANTS.has(clean(body.ai_assistant, 40)) ? clean(body.ai_assistant, 40) : "";
   const question = clean(body.ai_question, 500);
+  const snapshot = body.snapshot_clicked === true;
   const bookCall = body.book_call_clicked === true;
   const isTest = body.test === true;
   const outcome = allowed(body.outcome, OUTCOMES, 40);
@@ -102,6 +104,7 @@ export default async function handler(req, res) {
 
   const subjectParts = [heard ? heard.replace(/^Other: .*/, "Other") : "no source"];
   if (segmentKey) subjectParts.push(SHORT_SEGMENT[segmentKey]);
+  if (snapshot) subjectParts.push("clicked free snapshot");
   if (bookCall) subjectParts.push("clicked Book a call");
   const subject = `${isTest ? "[Test] " : ""}Site survey: ${subjectParts.join(", ")}`;
 
@@ -113,7 +116,7 @@ export default async function handler(req, res) {
         { label: "AI assistant", value: assistant || (heard === "ChatGPT / AI assistant" ? "(not given)" : "n/a") },
         { label: "AI question", value: question || (heard === "ChatGPT / AI assistant" ? "(not given)" : "n/a") },
         { label: "Who they are", value: segmentKey ? SEGMENTS[segmentKey] : "(skipped)" },
-        { label: "Clicked Book a call", value: bookCall ? "yes (the book-a-call form follows if they finish it)" : "no" },
+        { label: "Clicked free snapshot", value: snapshot ? "yes (sent to the snapshot form; a snapshot request email follows if they submit it)" : "no" },
         { label: "ICP", value: icpFromSegment(segmentKey) },
         { label: "Outcome", value: outcome || "(none)" },
         { label: "Close reason", value: closeReason || "(none)" },

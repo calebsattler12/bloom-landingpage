@@ -166,7 +166,7 @@
     ai_assistant: "",
     ai_question: "",
     segment: "",
-    book_call_clicked: false,
+    snapshot_clicked: false,
     last_step: "",
     close_reason: "",
     outcome: "",
@@ -276,10 +276,10 @@
         skipLink("Skip and continue to the site");
     } else if (step === "offer") {
       html =
-        '<h2 id="visitor-survey-title">Want to talk now?</h2>' +
-        '<p class="book-call-lede">Book a call with Caleb to see how AI answers your buyers\u2019 questions today, and what Bloom would change.</p>' +
+        '<h2 id="visitor-survey-title">Want a free AI snapshot?</h2>' +
+        '<p class="book-call-lede">We\u2019ll show you how AI answers your buyers\u2019 questions today and which competitors get named instead. It\u2019s free.</p>' +
         '<div class="vs-actions vs-actions-stack">' +
-        '<button type="button" class="btn btn-primary" data-vs-book>Book a call</button>' +
+        '<button type="button" class="btn btn-primary" data-vs-snapshot>Get my free snapshot</button>' +
         '<button type="button" class="btn btn-secondary" data-vs-continue>No thanks, continue to the site</button>' +
         "</div>";
     } else if (step === "thanks") {
@@ -388,21 +388,39 @@
         });
       });
     } else if (step === "offer") {
-      body.querySelector("[data-vs-book]").addEventListener("click", function () {
-        state.book_call_clicked = true;
-        track("survey_book_call", { visitor_segment: state.segment, heard_about: state.heard_about });
-        var info = segmentInfo();
-        close("book_call");
-        if (window.BloomBookCall && typeof window.BloomBookCall.open === "function") {
-          window.BloomBookCall.open({
-            role: info && info.role ? info.role : "",
-            heard_about: state.heard_about,
-            heard_about_other: state.heard_about_other,
-          });
-        } else {
-          window.open("https://calendar.app.google/zw5FN51UGRgyidLv7", "_blank", "noopener");
-        }
+      body.querySelector("[data-vs-snapshot]").addEventListener("click", function () {
+        state.snapshot_clicked = true;
+        track("survey_snapshot_click", { visitor_segment: state.segment, heard_about: state.heard_about });
+        close("snapshot");
+        goToSnapshot();
       });
+    }
+  }
+
+  var PREFILL_KEY = "bloom_survey_prefill";
+
+  // Send a fit visitor to the free snapshot form with how they heard about us filled in.
+  // On a page that has the snapshot form (the homepage), scroll to it; otherwise open /snapshot/.
+  function goToSnapshot() {
+    try {
+      sessionStorage.setItem(
+        PREFILL_KEY,
+        JSON.stringify({ heard_about: state.heard_about, heard_about_other: state.heard_about_other, at: Date.now() })
+      );
+    } catch (error) {}
+    var form = document.querySelector("#snapshot [data-snapshot-form]");
+    if (form && window.BloomSnapshot && typeof window.BloomSnapshot.applySurveyPrefill === "function") {
+      window.BloomSnapshot.applySurveyPrefill();
+      var section = document.getElementById("snapshot");
+      if (section) section.scrollIntoView({ behavior: "smooth", block: "start" });
+      var first = form.querySelector('[name="url"]');
+      if (first) {
+        setTimeout(function () {
+          try { first.focus({ preventScroll: true }); } catch (error) { first.focus(); }
+        }, 400);
+      }
+    } else {
+      window.location.assign("/snapshot/#form");
     }
   }
 
@@ -468,7 +486,7 @@
   function close(reason) {
     if (!root || root.hidden) return;
     state.close_reason = reason;
-    if (reason === "book_call") state.outcome = "book_call";
+    if (reason === "snapshot") state.outcome = "snapshot";
     else if (reason === "continue") state.outcome = "continue";
     else state.outcome = "closed";
     send();
@@ -479,7 +497,7 @@
     backgroundRoots().forEach(function (el) {
       el.removeAttribute("inert");
     });
-    if (lastFocus && typeof lastFocus.focus === "function" && reason !== "book_call") {
+    if (lastFocus && typeof lastFocus.focus === "function" && reason !== "snapshot") {
       try {
         lastFocus.focus({ preventScroll: true });
       } catch (error) {}
@@ -501,7 +519,7 @@
       ai_assistant: state.ai_assistant,
       ai_question: state.ai_question,
       segment: state.segment,
-      book_call_clicked: state.book_call_clicked,
+      snapshot_clicked: state.snapshot_clicked,
       close_reason: state.close_reason,
       last_step: state.last_step,
       outcome: state.outcome,
@@ -536,7 +554,7 @@
   // If they leave mid-survey with an answer, still send what we have.
   window.addEventListener("pagehide", function () {
     if (root && !root.hidden) {
-      // Book-call clicks are recorded before close; here we only flush partial answers.
+      // Snapshot clicks are recorded before close; here we only flush partial answers.
       if (!state.outcome) state.outcome = "left_mid_survey";
       send();
     }

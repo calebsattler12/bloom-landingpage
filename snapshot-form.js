@@ -226,4 +226,31 @@
       }
     });
   });
+
+  // Prefill "How did you hear about us?" when the visitor survey sent someone here.
+  function applySurveyPrefill() {
+    var data = null;
+    try {
+      data = JSON.parse(sessionStorage.getItem("bloom_survey_prefill") || "null");
+      sessionStorage.removeItem("bloom_survey_prefill");
+    } catch (error) {
+      data = null;
+    }
+    if (!data || !data.heard_about || Date.now() - (data.at || 0) > 30 * 60 * 1000) return;
+    document.querySelectorAll("[data-snapshot-form]").forEach(function (form) {
+      var select = form.querySelector('[name="heard_about"]');
+      if (!select || select.value) return;
+      var match = Array.prototype.some.call(select.options, function (o) { return o.value === data.heard_about; });
+      if (!match) return;
+      select.value = data.heard_about;
+      select.dispatchEvent(new Event("change", { bubbles: true }));
+      var other = form.querySelector('[name="heard_about_other"]');
+      if (other && data.heard_about === "Other" && data.heard_about_other && !other.value) {
+        other.value = String(data.heard_about_other).slice(0, 200);
+      }
+    });
+  }
+
+  window.BloomSnapshot = { applySurveyPrefill: applySurveyPrefill };
+  applySurveyPrefill();
 })();
