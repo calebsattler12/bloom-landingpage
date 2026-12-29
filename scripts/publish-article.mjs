@@ -33,6 +33,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { gunzipSync } from "node:zlib";
+import { cardThumb } from "./thumbs.mjs";
 
 const ROOT = process.env.SITE_ROOT
   ? path.resolve(process.env.SITE_ROOT)
@@ -443,30 +444,9 @@ ${bodyHtml}
 
 /* ---------- hub card, redirects, llms.txt ---------- */
 
-function thumb(label) {
-  const words = String(label).split(/\s+/);
-  const lines = [];
-  let cur = "";
-  for (const w of words) {
-    if ((cur + " " + w).trim().length > 30 && cur) {
-      lines.push(cur);
-      cur = w;
-    } else cur = (cur + " " + w).trim();
-    if (lines.length === 2) break;
-  }
-  if (cur && lines.length < 2) lines.push(cur);
-  const text = lines
-    .map((l, i) => `<text x="24" y="${40 + i * 20}" font-family="Geist, system-ui, sans-serif" font-size="14" font-weight="500" fill="#0B0B0F" text-anchor="start">${esc(l)}</text>`)
-    .join("");
-  const bars = [272, 256, 236, 200]
-    .map((w, i) => `<rect x="24" y="${94 + i * 12}" width="${w}" height="4" rx="2" fill="#DDE0E8"/>`)
-    .join("");
-  return `<div class="kh-thumb" aria-hidden="true"><svg viewBox="0 0 320 180" width="320" height="180" focusable="false" aria-hidden="true">${text}<rect x="24" y="${lines.length > 1 ? 66 : 50}" width="48" height="5" rx="2" fill="#3355FF"/>${bars}</svg></div>`;
-}
-
-function hubCard({ slug, h1, date, description }) {
+function hubCard({ slug, h1, date, description, format }) {
   return `        <a class="kh-card" href="/knowledge/${slug}/" data-reveal-item data-board-card="${slug}">
-          ${thumb(h1)}
+          ${cardThumb({ h1, format, description })}
           <h3>${esc(h1)}</h3>
           <p class="kh-card-meta"><time datetime="${date}">${shortDate(date)}</time> by ${AUTHOR}</p>
           <p>${esc(description)}</p>
@@ -626,7 +606,7 @@ function main() {
 
   mkdirSync(dir, { recursive: true });
   writeFileSync(pageFile, renderPage({ slug, title, h1, description, date, boardId, body }));
-  writeFileSync(hubFile, addHubCard(hub, hubCard({ slug, h1, date, description: clip(description, 150) }), String(p.format || "")));
+  writeFileSync(hubFile, addHubCard(hub, hubCard({ slug, h1, date, description: clip(description, 150), format: String(p.format || "") }), String(p.format || "")));
   updateRedirects(slug, "publish");
   updateLlms(slug, "publish");
   console.log(`Published /knowledge/${slug}/ (${h1})`);

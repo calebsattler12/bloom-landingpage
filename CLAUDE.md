@@ -61,6 +61,7 @@ no build step, plus Vercel functions for lead forms.
 - It writes `knowledge/<slug>/index.html`, a card in the Knowledge hub (Guides, or
   Comparisons for comparison pages), the two trailing-slash redirects in
   `vercel.json`, and a line in `llms.txt`.
+- Hub card thumbnails come from `scripts/thumbs.mjs` (comparison panels with icons, option lists, price bars, steps, results, AI answer). The publisher picks one from the board format and title; hand-written cards can call the same helpers so every card is fully drawn.
 - Board pages carry `<meta name="bloom-board-id">`. The script never changes or
   removes a page without it, so hand-written articles are safe. Edit a board page
   by hand only if you also remove that tag (then the board can't touch it again).
