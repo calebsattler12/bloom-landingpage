@@ -41,7 +41,7 @@ const ROOT = process.env.SITE_ROOT
 const ORIGIN = "https://www.runbloom.ai";
 const AUTHOR = "Caleb Sattler";
 const AUTHOR_URL = "https://www.linkedin.com/in/caleb-sattler-357aa534b";
-const BOOK_CALL = "https://calendar.app.google/oLraWPKZUFHqQXt18";
+const BOOK_CALL = "https://calendar.app.google/zw5FN51UGRgyidLv7";
 const MARKER = "bloom-board-id";
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
