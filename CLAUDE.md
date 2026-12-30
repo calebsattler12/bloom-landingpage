@@ -76,7 +76,7 @@ no build step, plus Vercel functions for lead forms.
 - **Architecture:** Coa-style homepage: centered hero + product dashboard stage, pillar strip, then problem/proof/pricing/FAQ
 - **Hero:** Be the answer AI gives when buyers ask who to hire ("the answer AI gives" in the blue highlight mark)
 - **Primary CTA:** black button → Get your free snapshot (`#snapshot` or `/snapshot/`)
-- **Secondary CTA:** text link Book a call → https://calendar.app.google/zw5FN51UGRgyidLv7
+- **Secondary CTA:** text link Book a call → https://calendar.app.google/oLraWPKZUFHqQXt18
 - **Public email:** caleb@runbloom.ai (only address allowed on the public site / committed front-end)
 - **Social:** LinkedIn https://www.linkedin.com/company/bloom-ai-llc/
 - Prefer **agent** in supporting copy. Never **bot**.
