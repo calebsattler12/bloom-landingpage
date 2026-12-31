@@ -57,6 +57,8 @@
     { "source": "/help/pricing/index.html", "destination": "/help/pricing/", "permanent": true },
     { "source": "/help/free-snapshot", "destination": "/help/free-snapshot/", "permanent": true },
     { "source": "/help/free-snapshot/index.html", "destination": "/help/free-snapshot/", "permanent": true },
+    { "source": "/help/first-draft-timeline", "destination": "/help/first-draft-timeline/", "permanent": true },
+    { "source": "/help/first-draft-timeline/index.html", "destination": "/help/first-draft-timeline/", "permanent": true },
     { "source": "/knowledge", "destination": "/knowledge/", "permanent": true },
     { "source": "/knowledge/index.html", "destination": "/knowledge/", "permanent": true },
     { "source": "/knowledge/b2b-content-library", "destination": "/knowledge/b2b-content-library/", "permanent": true },
