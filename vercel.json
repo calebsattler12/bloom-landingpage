@@ -59,6 +59,8 @@
     { "source": "/help/free-snapshot/index.html", "destination": "/help/free-snapshot/", "permanent": true },
     { "source": "/help/first-draft-timeline", "destination": "/help/first-draft-timeline/", "permanent": true },
     { "source": "/help/first-draft-timeline/index.html", "destination": "/help/first-draft-timeline/", "permanent": true },
+    { "source": "/help/who-owns-the-content", "destination": "/help/who-owns-the-content/", "permanent": true },
+    { "source": "/help/who-owns-the-content/index.html", "destination": "/help/who-owns-the-content/", "permanent": true },
     { "source": "/knowledge", "destination": "/knowledge/", "permanent": true },
     { "source": "/knowledge/index.html", "destination": "/knowledge/", "permanent": true },
     { "source": "/knowledge/b2b-content-library", "destination": "/knowledge/b2b-content-library/", "permanent": true },
