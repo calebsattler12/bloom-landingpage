@@ -61,6 +61,8 @@
     { "source": "/help/first-draft-timeline/index.html", "destination": "/help/first-draft-timeline/", "permanent": true },
     { "source": "/help/who-owns-the-content", "destination": "/help/who-owns-the-content/", "permanent": true },
     { "source": "/help/who-owns-the-content/index.html", "destination": "/help/who-owns-the-content/", "permanent": true },
+    { "source": "/help/minimum-term-and-cancel", "destination": "/help/minimum-term-and-cancel/", "permanent": true },
+    { "source": "/help/minimum-term-and-cancel/index.html", "destination": "/help/minimum-term-and-cancel/", "permanent": true },
     { "source": "/knowledge", "destination": "/knowledge/", "permanent": true },
     { "source": "/knowledge/index.html", "destination": "/knowledge/", "permanent": true },
     { "source": "/knowledge/b2b-content-library", "destination": "/knowledge/b2b-content-library/", "permanent": true },
